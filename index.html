@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinh Điển Hán Cổ & Pāli</title>
+ <script src="https://cdn.jsdelivr.net"/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js></script>
+</head>
+<body>
+  <header>
+    <h1>Hán Cổ & Pāli Điển Tịch</h1>
+    <p>Tra cứu, tập viết, phiên âm và dịch kinh sách</p>
+  </header>
+
+  <main>
+    <!-- Mục 1: Dịch kinh sách & Phiên âm -->
+    <section class="card">
+      <h2>1. Dịch Kinh Sách & Phiên Âm</h2>
+      <textarea id="inputText" rows="4" placeholder="Nhập đoạn văn Hán cổ (VD: 觀自在菩薩) hoặc tiếng Pāli (VD: Namo tassa)..."></textarea>
+      
+      <div class="controls">
+        <select id="sourceLang">
+          <option value="Hán cổ">Hán Cổ (Phồn thể)</option>
+          <option value="Tiếng Pāli">Tiếng Pāli</option>
+        </select>
+        <button onclick="dichVanBan()">Dịch Sang Việt & Anh</button>
+        <button onclick="docVanBan()">🔊 Nghe Đọc</button>
+      </div>
+
+      <div class="result-box">
+        <p><strong>Trạng thái:</strong> <span id="sourceMode">Sẵn sàng</span></p>
+        <p><strong>Phiên âm / Hán Việt:</strong> <span id="phoneticResult">...</span></p>
+        <p><strong>Nghĩa Tiếng Việt:</strong> <span id="viResult">...</span></p>
+        <p><strong>Nghĩa Tiếng Anh:</strong> <span id="enResult">...</span></p>
+      </div>
+    </section>
+
+    <!-- Mục 2: Tập viết chữ Hán cổ -->
+    <section class="card">
+      <h2>2. Tập Viết Chữ Hán Đẹp</h2>
+      <div class="controls">
+        <input type="text" id="charInput" maxlength="1" value="道" placeholder="Nhập 1 chữ Hán">
+        <button onclick="taoKhungViet()">Tạo Khung</button>
+        <button onclick="vietMau()">Xem Viết Mẫu</button>
+        <button onclick="luyenViet()">Tự Tập Tô</button>
+      </div>
+      <div id="character-target"></div>
+    </section>
+
+    <!-- Mục 3: Góc Tùy Hỷ / Mời Cà Phê Tác Giả -->
+    <section class="card donate-card">
+      <h2>☕ Tùy Hỷ & Mời Cà Phê Tác Giả</h2>
+      <p>Ứng dụng hoàn toàn miễn phí và không quảng cáo làm phiền. Nếu thấy hữu ích cho việc học kinh điển, bạn có thể tùy hỷ ủng hộ tác giả duy trì trang web:</p>
+      
+      <button onclick="moKhungUngHo()" class="btn-donate">🎁 Mời Tác Giả Ly Cà Phê</button>
+
+      <!-- Khung hiển thị mã QR Sacombank -->
+      <div id="donateBox" class="donate-box" style="display: none;">
+        <p><strong>Quét mã VietQR bằng ứng dụng Ngân hàng hoặc MoMo:</strong></p>
+        <img id="qrImage" src="https://img.vietqr.io/image/STB-060244586565-compact2.png" alt="Mã QR Sacombank">
+        <p class="bank-info">
+          Ngân hàng: <strong>Sacombank (Sài Gòn Thương Tín)</strong><br>
+          Số tài khoản: <strong id="stkText">060244586565</strong><br>
+          Chủ tài khoản: <strong>PHAN THI THU THUY</strong></p><p class="bank-info">
+          PayPal Quốc tế: <strong>tinhchuc2020@gmail.com</strong>
+        </p>
+        <br>
+        <button onclick="saoChepSTK()" class="btn-secondary">📋 Sao Chép Số Tài Khoản</button>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fdf8f0; color: #1c1917; margin: 0; padding: 16px; line-height: 1.6; }
+    header { text-align: center; padding: 18px; border-bottom: 2px solid #e7d5be; margin-bottom: 20px; }
+    header h1 { color: #7c2d12; margin: 0; }
+    main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: #fff; border: 1px solid #e7d5be; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .card h2 { color: #7c2d12; margin-top: 0; border-bottom: 1px solid #e7d5be; padding-bottom: 8px; }
+    textarea { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 1px solid #d6c2a8; border-radius: 8px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; align-items: center; }
+    select, input { padding: 8px 12px; font-size: 15px; border: 1px solid #d6c2a8; border-radius: 8px; }
+    button { padding: 9px 15px; font-size: 15px; font-weight: bold; background: #7c2d12; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    button.btn-secondary { background: #fffbeb; color: #7c2d12; border: 1px solid #b45309; }
+    button.btn-donate { background: #d97706; width: 100%; max-width: 300px; }
+    .result-box { background: #faf6f0; padding: 12px; border-radius: 8px; border-left: 4px solid #b45309; }
+    #character-target { width: 240px; height: 240px; margin: 14px auto 0; border: 2px dashed #d6c2a8; border-radius: 10px; background: #fff; }
+    .donate-card { text-align: center; }
+    .donate-box { margin-top: 15px; padding-top: 15px; border-top: 1px dashed #d6c2a8; }
+    .donate-box img { max-width: 230px; border-radius: 8px; margin: 10px auto; display: block; border: 1px solid #e7d5be; }
+    .bank-info { background: #faf6f0; padding: 10px; border-radius: 8px; display: inline-block; margin-bottom: 10px; }
+  </style>
+
+  <script>
+    let writer = null;
+
+    const TU_DIEN_OFFLINE = {
+      "觀自在菩薩": { vi: "Bồ Tát Quán Tự Tại", en: "Avalokiteshvara Bodhisattva", am: "Quán Tự Tại Bồ Tát" },
+      "色即是空": { vi: "Sắc tức là Không", en: "Form is emptiness", am: "Sắc tức thị không" },
+      "Namo tassa": { vi: "Kính lễ Đức Thế Tôn", en: "Homage to the Blessed One", am: "Na-mô Tát-xá" }
+    };
+
+    function taoKhungViet() {
+      const char = document.getElementById("charInput").value.trim();
+      if (!char) return;
+      const target = document.getElementById("character-target");
+      target.innerHTML = "";
+      writer = HanziWriter.create("character-target", char, {
+        width: 240, height: 240, padding: 15,
+        strokeAnimationSpeed: 1, delayBetweenStrokes: 250,
+        strokeColor: "#7c2d12", radicalColor: "#b45309", showOutline: true});
+      writer.animateCharacter();
+    }
+
+    function vietMau() {
+      if (!writer) taoKhungViet();
+      else writer.animateCharacter();
+    }
+
+    function luyenViet() {
+      if (!writer) taoKhungViet();
+      writer.quiz();
+    }
+
+    async function dichVanBan() {
+      const text = document.getElementById("inputText").value.trim();
+      const lang = document.getElementById("sourceLang").value;
+      if (!text) return;
+
+      if (lang === "Hán cổ" && Array.from(text).length === 1) {
+        document.getElementById("charInput").value = text;
+        taoKhungViet();
+      }
+
+      if (TU_DIEN_OFFLINE[text]) {
+        document.getElementById("sourceMode").innerText = "Từ điển Offline (Không cần mạng)";
+        document.getElementById("phoneticResult").innerText = TU_DIEN_OFFLINE[text].am;
+        document.getElementById("viResult").innerText = TU_DIEN_OFFLINE[text].vi;
+        document.getElementById("enResult").innerText = TU_DIEN_OFFLINE[text].en;
+        return;
+      }
+
+      document.getElementById("sourceMode").innerText = "Đang dịch trực tuyến (" + lang + ")...";
+      document.getElementById("viResult").innerText = "Đang tải...";
+      document.getElementById("enResult").innerText = "Đang tải...";
+      document.getElementById("phoneticResult").innerText = "Bấm nút 'Nghe Đọc' để nghe phát âm chuẩn";
+
+      const pairVi = lang === "Hán cổ" ? "zh-TW|vi" : "pi|vi";
+      const pairEn = lang === "Hán cổ" ? "zh-TW|en" : "pi|en";
+
+      try {
+        const resVi = await fetch(`https://api.mymemory.translated.net/get?q={encodeURIComponent(text)}&langpair=${pairVi}`);
+        const dataVi = await resVi.json();
+        document.getElementById("viResult").innerText = dataVi.responseData.translatedText || "Chưa tìm thấy nghĩa.";
+
+        const resEn = await fetch(`https:api.mymemory.translated.net/get?q={encodeURIComponent(text)}&langpair=${pairEn}`);
+        const dataEn = await resEn.json();
+        document.getElementById("enResult").innerText = dataEn.responseData.translatedText || "Not found.";
+        document.getElementById("sourceMode").innerText = "Hoàn tất";
+      } catch (e) {
+        document.getElementById("sourceMode").innerText = "Đang mất mạng (Chỉ tra được từ có sẵn)";
+      }
+    }
+
+    function docVanBan() {
+      const text = document.getElementById("inputText").value.trim();
+      const lang = document.getElementById("sourceLang").value;
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "Hán cổ" ? "zh-TW" : "hi-IN";
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function moKhungUngHo() {
+      const box = document.getElementById("donateBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function saoChepSTK() {
+      navigator.clipboard.writeText("060244586565");alert("Đã sao chép số tài khoản Sacombank: 060244586565!");
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+
+    window.onload = function () { taoKhungViet(); };
+  </script>
+</body>
+</html>

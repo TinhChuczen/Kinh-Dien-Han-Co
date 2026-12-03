@@ -1,1 +1,406 @@
+// Hiển thị từng ô chữ Hán để bấm tập viết
+function renderHanziTiles(text) {
+  var container = document.getElementById("hanzi-tiles");
+  container.innerHTML = "";
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charAt(i);
+    if (/[\u4e00-\u9fff]/.test(ch)) {
+      var span = document.createElement("span");
+      span.className = "char-tile";
+      span.innerText = ch;
+      span.title = "Bấm để tập viết chữ " + ch;
+      span.onclick = (function(c) {
+        return function() { selectCharForPractice(c); };
+      })(ch);
+      container.appendChild(span);
+    }
+  }
+}
 
+// Chia nhỏ văn bản dài thành các đoạn dưới 600 ký tự
+function splitTextChunks(text, maxLen) {
+  var chunks = [];
+  var current = "";
+  var sentences = text.split(/([。！？\.!\?\n]+)/);
+  for (var i = 0; i < sentences.length; i++) {
+    if ((current + sentences[i]).length > maxLen && current.length > 0) {
+      chunks.push(current.trim());
+      current = sentences[i];
+    } else {
+      current += sentences[i];
+    }
+  }
+  if (current.trim().length > 0) chunks.push(current.trim());
+  return chunks;
+}
+
+// Xử lý dịch (Offline + AI Gemini nếu có Key)
+function processTranslation() {
+  var text = document.getElementById("input-text").value.trim();
+  if (!text) {
+    alert("Vui lòng nhập nội dung kinh văn hoặc bấm nút nạp kinh mẫu!");
+    return;
+  }
+  currentHanText = text;
+  renderHanziTiles(text);
+
+  var apiKey = localStorage.getItem("buddhist_gemini_key") || "";
+  var chunks = splitTextChunks(text, 600);
+  var statusEl = document.getElementById("status-bar");
+
+  if (!apiKey) {
+    statusEl.innerText = "Trạng thái: Đã xử lý Offline (" + chunks.length + " đoạn). Nhập Gemini API Key để mở khóa dịch phân tích AI toàn diện.";
+    runOfflineLookup(text);
+  } else {
+    statusEl.innerText = "Trạng thái: Đang kết nối AI Phật học chuyên sâu (" + chunks.length + " phân đoạn)...";
+    callGeminiTranslateChunks(chunks, apiKey);
+  }
+}
+
+function runOfflineLookup(text) {
+  var matchedTerms = [];
+  var hvList = [];
+  var paliList = [];
+  var viList = [];
+  var enList = [];
+
+  for (var key in coreDictionary) {
+    if (text.indexOf(key) !== -1 || text.toLowerCase().indexOf(coreDictionary[key].hv.toLowerCase()) !== -1) {
+      var item = coreDictionary[key];
+      matchedTerms.push(key);
+      hvList.push(key + " (" + item.hv + ")");
+      paliList.push(item.pali);
+      viList.push("• " + key + " [" + item.hv + "]: " + item.vi);
+      enList.push("• " + item.hv + ": " + item.en);
+    }
+  }
+
+  if (matchedTerms.length > 0) {
+    document.getElementById("out-hanviet").innerText = hvList.join(" | ");
+    document.getElementById("out-pali").innerText = paliList.join(" • ");
+    document.getElementById("out-vi").innerText = viList.join("\n");
+    document.getElementById("out-en").innerText = enList.join("\n");
+  } else {
+    document.getElementById("out-hanviet").innerText = "[Chế độ Offline] Đã tách " + text.length + " ký tự. Hãy dán Gemini API Key miễn phí ở khung màu xanh phía trên để dịch trọn vẹn mọi đoạn kinh bất kỳ.";
+    document.getElementById("out-pali").innerText = "Dhamma • Sutta • Pāli Canon";
+    document.getElementById("out-vi").innerText = "Bấm vào từng chữ Hán ở khung trên để luyện viết thư pháp ngay cả khi không có mạng.";
+    document.getElementById("out-en").innerText = "Click any Chinese character above to practice calligraphy offline.";
+  }
+}
+
+// Tách kết quả AI thành 4 phần [HV], [PALI], [VI], [EN]
+function parseAiSections(rawText) {
+  var hvMatch = rawText.match(/\[HV\]([\s\S]*?)(?=\[PALI\]|\[VI\]|\[EN\]|$)/i);
+  var paliMatch = rawText.match(/\[PALI\]([\s\S]*?)(?=\[HV\]|\[VI\]|\[EN\]|$)/i);
+  var viMatch = rawText.match(/\[VI\]([\s\S]*?)(?=\[HV\]|\[PALI\]|\[EN\]|$)/i);
+  var enMatch = rawText.match(/\[EN\]([\s\S]*?)(?=\[HV\]|\[PALI\]|\[VI\]|$)/i);
+
+  return {
+    hv: hvMatch ? hvMatch[1].trim() : "",
+    pali: paliMatch ? paliMatch[1].trim() : "",
+    vi: viMatch ? viMatch[1].trim() : rawText.trim(),
+    en: enMatch ? enMatch[1].trim() : ""
+  };
+}
+
+// Gọi Gemini dịch tuần tự từng phân đoạn để không giới hạn độ dài văn bản
+function callGeminiTranslateChunks(chunks, apiKey) {
+  var dir = document.getElementById("direction-select").value;
+  var idx = 0;
+  var allHv = [], allPali = [], allVi = [], allEn = [];
+
+  function processNext() {
+    if (idx >= chunks.length) {
+      document.getElementById("status-bar").innerText = "Trạng thái: Hoàn tất dịch & phân tích AI Phật học (" + chunks.length + " đoạn)!";
+      document.getElementById("out-hanviet").innerText = allHv.join("\n\n") || "Đã tích hợp trong phần giải nghĩa bên dưới.";
+      document.getElementById("out-pali").innerText = allPali.join("\n\n") || "Dhamma • Pāli Canon";
+      document.getElementById("out-vi").innerText = allVi.join("\n\n");
+      document.getElementById("out-en").innerText = allEn.join("\n\n") || "See translation details above.";
+      return;
+    }
+
+    document.getElementById("status-bar").innerText = "Trạng thái: Đang dịch đoạn " + (idx + 1) + "/" + chunks.length + "...";
+    var prompt = "Bạn là học giả Phật học thông thạo Hán cổ (Phồn thể), Hán Việt, tiếng Pāli, tiếng Việt và tiếng Anh. Hãy dịch và phân tích đoạn văn bản sau theo chiều '" + dir + "'. Trả về kết quả rõ ràng bắt buộc gồm đúng 4 nhãn đánh dấu [HV], [PALI], [VI], [EN] (không dùng markdown phức tạp):\n\n" + chunks[idx];
+
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.error) {
+        document.getElementById("status-bar").innerText = "Lỗi API Key: " + data.error.message + " (Đã chuyển về chế độ Offline)";
+        runOfflineLookup(chunks.join("\n"));
+        return;
+      }
+      if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+        document.getElementById("status-bar").innerText = "AI không trả về nội dung ở đoạn " + (idx + 1) + ". Đã chuyển sang Offline.";
+        runOfflineLookup(chunks.join("\n"));
+        return;
+      }
+      var reply = data.candidates[0].content.parts[0].text;
+      var parsed = parseAiSections(reply);
+      if (parsed.hv) allHv.push(parsed.hv);
+      if (parsed.pali) allPali.push(parsed.pali);
+      if (parsed.vi) allVi.push(parsed.vi);
+      if (parsed.en) allEn.push(parsed.en);
+
+      idx++;
+      processNext();
+    })
+    .catch(function() {
+      document.getElementById("status-bar").innerText = "Mạng yếu hoặc ngoại tuyến — Đã tự động dùng từ điển Offline.";
+      runOfflineLookup(chunks.join("\n"));
+    });
+  }
+
+  processNext();
+}
+
+// Quản lý API Key cục bộ
+function saveApiKey() {
+  var val = document.getElementById("gemini-api-key").value.trim();
+  if (!val) { alert("Vui lòng dán mã Gemini API Key!"); return; }
+  localStorage.setItem("buddhist_gemini_key", val);
+  alert("Đã lưu mã Gemini API Key an toàn trên trình duyệt của bạn!");
+}
+
+function clearApiKey() {
+  localStorage.removeItem("buddhist_gemini_key");
+  document.getElementById("gemini-api-key").value = "";
+  alert("Đã xóa mã API Key khỏi thiết bị.");
+}
+
+// Nhận diện chữ từ ảnh (OCR via Gemini Vision)
+function handleOcrImage(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var apiKey = localStorage.getItem("buddhist_gemini_key") || "";
+  if (!apiKey) {
+    alert("Tính năng quét ảnh trang sách (OCR) cần có Gemini API Key miễn phí. Vui lòng dán mã vào ô phía trên!");
+    return;
+  }
+  document.getElementById("status-bar").innerText = "Trạng thái: Đang quét & nhận diện chữ Hán cổ từ ảnh...";
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var base64Data = e.target.result.split(",")[1];
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: "Hãy trích xuất chính xác toàn bộ chữ Hán cổ (phồn thể) trong trang sách này, chỉ trả về văn bản chữ Hán thuần túy." },
+            { inline_data: { mime_type: file.type, data: base64Data } }
+          ]
+        }]
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+    document.getElementById("status-bar").innerText = "Không nhận diện được chữ từ ảnh này. Vui lòng chụp rõ nét hơn.";
+        return;
+      }
+      var extracted = data.candidates[0].content.parts[0].text.trim();
+      document.getElementById("input-text").value = extracted;
+      document.getElementById("status-bar").innerText = "Trạng thái: Đã nhận diện chữ từ ảnh thành công!";
+      processTranslation();
+    })
+    .catch(function() {
+      document.getElementById("status-bar").innerText = "Không thể quét ảnh. Vui lòng kiểm tra kết nối mạng và API Key.";
+    });
+  };
+  reader.readAsDataURL(file);
+}
+
+// Phát âm TTS
+function speakText(text, lang, rate) {
+  if (!("speechSynthesis" in window)) {
+    alert("Trình duyệt trên thiết bị cũ này chưa hỗ trợ đọc giọng nói tự động.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.rate = rate;
+  window.speechSynthesis.speak(utter);
+}
+
+// Bảng vẽ thư pháp & khung điền tự
+var canvas = document.getElementById("calligraphy-canvas");
+var ctx = canvas.getContext("2d");
+var currentPracticeChar = "道";
+var isDrawing = false;
+
+function drawTianZiGe(charToDraw, alpha) {
+  ctx.clearRect(0, 0, 256, 256);
+  ctx.strokeStyle = "#fca5a5";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(128, 0); ctx.lineTo(128, 256);
+  ctx.moveTo(0, 128); ctx.lineTo(256, 128);
+  ctx.moveTo(0, 0); ctx.lineTo(256, 256);
+    ctx.moveTo(256, 0); ctx.lineTo(0, 256);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  if (charToDraw) {
+    ctx.save();
+    ctx.fillStyle = "rgba(180, 83, 9, " + (alpha || 0.22) + ")";
+    ctx.font = "185px 'Noto Serif CJK TC', 'PMingLiU', 'SimSun', serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(charToDraw, 128, 136);
+    ctx.restore();
+  }
+}
+
+function selectCharForPractice(ch) {
+  currentPracticeChar = ch;
+  document.getElementById("practice-char-input").value = ch;
+  document.getElementById("current-practice-label").innerText = ch;
+  drawTianZiGe(ch, 0.22);
+  document.getElementById("calligraphy-canvas").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+    function updatePracticeChar() {
+  var val = document.getElementById("practice-char-input").value.trim();
+  if (val) selectCharForPractice(val.charAt(0));
+}
+
+function clearCanvas() {
+  drawTianZiGe(currentPracticeChar, 0.22);
+}
+
+function animateStrokeDemo() {
+  var step = 0;
+  var timer = setInterval(function() {
+    step += 0.12;
+    drawTianZiGe(currentPracticeChar, Math.min(step, 0.85));
+    if (step >= 0.85) clearInterval(timer);
+  }, 80);
+}
+
+function getPos(e) {
+  var rect = canvas.getBoundingClientRect();
+  var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: clientX - rect.left, y: clientY - rect.top };
+}
+    canvas.addEventListener("mousedown", function(e) { isDrawing = true; var p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener("mousemove", function(e) {
+  if (!isDrawing) return;
+  var p = getPos(e);
+  ctx.strokeStyle = "#1c1917";
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+canvas.addEventListener("mouseup", function() { isDrawing = false; });
+
+canvas.addEventListener("touchstart", function(e) { e.preventDefault(); isDrawing = true; var p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener("touchmove", function(e) {
+  e.preventDefault();
+  if (!isDrawing) return;
+  var p = getPos(e);
+  ctx.strokeStyle = "#1c1917";
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+}, { passive: false });
+canvas.addEventListener("touchend", function() { isDrawing = false; });
+    // In phiếu tập tô khổ A4 (hỗ trợ cả 9 bộ kinh + văn bản tự nhập)
+function printA4Sheet(sutraKey) {
+  var text = "";
+  if (sutraKey === "custom") {
+    text = document.getElementById("input-text").value.trim();
+    if (!text || !/[\u4e00-\u9fff]/.test(text)) {
+      alert("Vui lòng nhập hoặc nạp văn bản chữ Hán ở Mục 1 trước khi in!");
+      return;
+    }
+  } else {
+    text = sutraTexts[sutraKey] || sutraTexts.batnha;
+  }
+
+  document.getElementById("print-title").innerText = sutraNames[sutraKey] || sutraNames.batnha;
+
+  var grid = document.getElementById("print-grid-container");
+  grid.innerHTML = "";
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charAt(i);
+    if (/[\u4e00-\u9fff]/.test(ch)) {
+      var cell = document.createElement("div");
+      cell.className = "a4-cell";
+      cell.innerText = ch;
+      grid.appendChild(cell);
+    }
+  }
+  window.print();
+}
+
+// Sao chép số tài khoản (hỗ trợ cả máy cũ không có navigator.clipboard)
+function copyBankAccount() {
+  var acc = "060244586565";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(acc).then(function() {
+      alert("Đã sao chép số tài khoản Sacombank: " + acc);
+    }).catch(function() {
+      fallbackCopyText(acc);
+    });
+  } else {
+    fallbackCopyText(acc);
+  }
+}
+   function fallbackCopyText(text) {
+  var tempInput = document.createElement("input");
+  tempInput.value = text;
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  try {
+    document.execCommand("copy");
+    alert("Đã sao chép số tài khoản Sacombank: " + text);
+  } catch (err) {
+    alert("Số tài khoản Sacombank: " + text + " (PHAN THI THU THUY)");
+  }
+  document.body.removeChild(tempInput);
+}
+
+// PWA Install & Nhận diện iOS
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function triggerInstall() {
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) {
+    document.getElementById("ios-guide-box").style.display = "block";
+    return;
+  }
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+  } else {
+    alert("Để cài đặt lên màn hình chính: Bấm biểu tượng Menu (⋮) ở góc trình duyệt và chọn 'Cài đặt ứng dụng' hoặc 'Thêm vào màn hình chính'.");
+  }
+}
+
+// Khởi tạo khi mở trang
+window.onload = function() {
+  var savedKey = localStorage.getItem("buddhist_gemini_key");
+  if (savedKey) document.getElementById("gemini-api-key").value = savedKey;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) document.getElementById("ios-guide-box").style.display = "block";
+  renderHanziTiles(currentHanText);
+  drawTianZiGe("道", 0.22);
+};
+</script>
+</body>
+</html> 

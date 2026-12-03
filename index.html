@@ -9,6 +9,7 @@
 <title>Hán Cổ &amp; Pāli Điển Tịch - Phật Học Đa Ngôn Ngữ</title>
  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
  <script src="https://cdn.jsdelivr.net"/npm/tesseract.js@5/dist/tesseract.min.js></script>
+ <script src="kho-kinh.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -339,6 +340,12 @@
       <button class="btn" onclick="loadSutra('diatang')">🔔 Kinh Địa Tạng (Trích &amp; Tâm Chú)</button>
       <button class="btn" onclick="loadSutra('langnghiem')">☀️ Tâm Chú Lăng Nghiêm &amp; Kệ</button>
       <button class="btn" onclick="loadSutra('samhoi')">🕯 Văn Sám Hối Sáu Căn (Lục Căn)</button>
+     <button class="btn" style="background:#fef3c7; border-color:#f59e0b; font-weight:bold;" onclick="loadSongNguSutra('phapcu', 'han')">📜 Kinh Pháp Cú (Hán Cổ)</button>
+      <button class="btn" style="background:#e0f2fe; border-color:#0284c7; font-weight:bold;" onclick="loadSongNguSutra('phapcu', 'pali')">📜 Kinh Pháp Cú (Pāli)</button>
+      <button class="btn" style="background:#fef3c7; border-color:#f59e0b; font-weight:bold;" onclick="loadSongNguSutra('tubi', 'han')">🪷 Kinh Từ Bi (Hán Cổ)</button>
+      <button class="btn" style="background:#e0f2fe; border-color:#0284c7; font-weight:bold;" onclick="loadSongNguSutra('tubi', 'pali')">🪷 Kinh Từ Bi (Pāli)</button>
+      <button class="btn" style="background:#fef3c7; border-color:#f59e0b; font-weight:bold;" onclick="loadSongNguSutra('chuyenphapluan', 'han')">☸️ Kinh Chuyển Pháp Luân (Hán Cổ)</button>
+      <button class="btn" style="background:#e0f2fe; border-color:#0284c7; font-weight:bold;" onclick="loadSongNguSutra('chuyenphapluan', 'pali')">☸️ Kinh Chuyển Pháp Luân (Pāli)</button>
     </div>
 
     <div id="status-bar" style="margin:8px 0; font-size:13px; font-weight:bold; color:#b45309;">Trạng thái: Sẵn sàng (Chế độ Offline + Bộ chia đoạn tự động)</div>
@@ -1033,6 +1040,25 @@ function printA4Sheet() {
         }
       } catch (err) {
         if (statusEl) statusEl.innerText = "❌ Lỗi khi đọc ảnh: " + err.message;
+      }
+    }
+ function loadSongNguSutra(key, lang) {
+      if (!window.KHO_KINH_SONG_NGU || !window.KHO_KINH_SONG_NGU[key]) {
+        alert("Dữ liệu kinh đang tải, bạn vui lòng đợi vài giây rồi bấm lại nhé!");
+        return;
+      }
+      const item = window.KHO_KINH_SONG_NGU[key];
+      const inputBox = document.getElementById("input-text");
+      const dirSelect = document.getElementById("direction-select");
+
+      if (inputBox) {
+        inputBox.value = (lang === "pali") ? item.pali : item.hanCo;
+      }
+      if (dirSelect) {
+        dirSelect.value = (lang === "pali") ? "pali-han" : "han-all";
+      }
+      if (typeof processTranslation === "function") {
+        processTranslation();
       }
     }
 </script>

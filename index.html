@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#7c2d12">
 <title>Hán Cổ &amp; Pāli Điển Tịch - Phật Học Đa Ngôn Ngữ</title>
+ <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -389,15 +390,22 @@
       Bấm vào bất kỳ chữ Hán nào ở phần dịch phía trên hoặc nhập chữ vào ô bên dưới để luyện viết theo khung ô chữ Mễ (米) và in mẫu tập tô ra giấy A4.
     </p>
 
-    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-      <input type="text" id="practice-char-input" value="道" maxlength="1" style="width:70px; text-align:center; font-size:24px; font-weight:bold; margin-bottom:0;" oninput="updatePracticeChar(this.value)">
-      <button class="btn btn-primary" onclick="clearCanvas()">🧹 Xóa Nét Vẽ</button>
-      <button class="btn btn-success" onclick="printA4Sheet()">🖨 In Mẫu Tập Tô Giấy A4</button>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+      <input type="text" id="practice-char-input" value="道" maxlength="1" oninput="updatePracticeChar(this.value)" style="width:65px; text-align:center; font-size:24px; font-weight:bold; padding:4px; border:1px solid #d6d3d1; border-radius:6px;">
+      <button class="btn btn-primary" onclick="animateStrokeOrder()">▶️ Viết mẫu nét chữ</button>
+      <button class="btn" style="background:#d97706; color:#fff; border:none;" onclick="startStrokeQuiz()">✍️ Tập tô theo nét</button>
+      <button class="btn btn-success" onclick="printA4Sheet()">🖨️ In mẫu tập tô Giấy A4</button>
     </div>
 
     <div class="calligraphy-wrap">
-      <div class="canvas-box">
-        <canvas id="writing-canvas" width="256" height="256"></canvas>
+      <div class="canvas-box" style="position:relative; width:256px; height:256px; background:#fff; border:2px solid #b45309; border-radius:8px; overflow:hidden;">
+        <svg width="256" height="256" style="position:absolute; top:0; left:0; pointer-events:none;">
+          <line x1="0" y1="128" x2="256" y2="128" stroke="#fca5a5" stroke-width="1" stroke-dasharray="5,5" />
+          <line x1="128" y1="0" x2="128" y2="256" stroke="#fca5a5" stroke-width="1" stroke-dasharray="5,5" />
+          <line x1="0" y1="0" x2="256" y2="256" stroke="#fca5a5" stroke-width="1" stroke-dasharray="5,5" />
+          <line x1="256" y1="0" x2="0" y2="256" stroke="#fca5a5" stroke-width="1" stroke-dasharray="5,5" />
+        </svg>
+        <div id="hanzi-writer-target" style="position:relative; z-index:2; width:256px; height:256px;"></div>
       </div>
       <div style="flex:1; min-width:220px;">
         <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px;">
@@ -847,69 +855,70 @@ function handleOcrImage(event) {
 }
 
 /* 8. LUYỆN VIẾT THƯ PHÁP & IN A4 */
-let canvas, ctx, isDrawing = false, currentPracticeChar = "道";
+let writer = null;
+    let currentPracticeChar = "道";
 
-function initCalligraphyCanvas() {
-  canvas = document.getElementById("writing-canvas");
-  ctx = canvas.getContext("2d");
-  drawGridAndGhostChar();
-  const getPos = (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const cy = e.touches ? e.touches[0].clientY : e.clientY;
-    return { x: cx - rect.left, y: cy - rect.top };
-  };
-  const startDraw = (e) => {
-    isDrawing = true;
-    const pos = getPos(e);
-    ctx.beginPath(); ctx.moveTo(pos.x, pos.y);
-    ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    if (e.cancelable) e.preventDefault();
-  };
-  const moveDraw = (e) => {
-    if (!isDrawing) return;
-    const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke();
-    if (e.cancelable) e.preventDefault();
-  };
-  const endDraw = () => { isDrawing = false; };
-  canvas.addEventListener("mousedown", startDraw);
-  canvas.addEventListener("mousemove", moveDraw);
-  window.addEventListener("mouseup", endDraw);
-  canvas.addEventListener("touchstart", startDraw, { passive: false });
-  canvas.addEventListener("touchmove", moveDraw, { passive: false });
-  canvas.addEventListener("touchend", endDraw);
-}
+    function initCalligraphyCanvas() {
+      loadHanziWriter(currentPracticeChar);
+    }
 
-function drawGridAndGhostChar() {
-  const w = canvas.width, h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-  ctx.save();
-  ctx.strokeStyle = "#fca5a5"; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
-  ctx.beginPath();
-  ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
-  ctx.moveTo(0, 0); ctx.lineTo(w, h); ctx.moveTo(w, 0); ctx.lineTo(0, h);
-  ctx.stroke(); ctx.restore();
- if (currentPracticeChar) {
-    ctx.save();
-    ctx.fillStyle = "#e7e5e4";
-    ctx.font = 'bold 185px "Noto Serif CJK TC", "PMingLiU", "SimSun", serif';
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(currentPracticeChar, w/2, h/2 + 10);
-    ctx.restore();
-  }
-}
+    function loadHanziWriter(char) {
+      const target = document.getElementById("hanzi-writer-target");
+      if (!target) return;
+      target.innerHTML = "";
+      if (typeof HanziWriter === "undefined") {
+        target.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:160px;color:#d6d3d1;font-family:\'Noto Serif CJK TC\',serif;">' + char + '</div>';
+        return;
+      }
+      writer = HanziWriter.create("hanzi-writer-target", char, {
+        width: 256,
+        height: 256,
+        padding: 15,
+        strokeColor: "#7c2d12",
+        radicalColor: "#b45309",
+        outlineColor: "#e7e5e4",
+        showOutline: true,
+        strokeAnimationSpeed: 1,
+        delayBetweenStrokes: 250
+      });
+      writer.animateCharacter();
+    }
 
-function clearCanvas() { drawGridAndGhostChar(); }
-function selectCharForPractice(ch) {
-  if (!ch) return;
-  currentPracticeChar = ch.trim().charAt(0);
-  document.getElementById("practice-char-input").value = currentPracticeChar;
-  drawGridAndGhostChar();
-  document.getElementById("writing-canvas").scrollIntoView({ behavior: "smooth", block: "center" });
-}
-function updatePracticeChar(val) {
-  if (val && val.trim()) { currentPracticeChar = val.trim().charAt(0); drawGridAndGhostChar(); }
-}
+    function animateStrokeOrder() {
+      if (writer) {
+        writer.cancelQuiz();
+        writer.animateCharacter();
+      } else {
+        loadHanziWriter(currentPracticeChar);
+      }
+    }
+
+    function startStrokeQuiz() {
+      if (writer) {
+        writer.quiz({
+          onComplete: function() {
+            alert("Hoan hỷ! Bạn đã viết đúng toàn bộ thứ tự nét chữ " + currentPracticeChar + "!");
+          }
+        });
+      }
+    }
+
+    function selectCharToPractice(ch) {
+      if (!ch) return;
+      currentPracticeChar = ch.trim().charAt(0);
+      const inputEl = document.getElementById("practice-char-input");
+      if (inputEl) inputEl.value = currentPracticeChar;
+      loadHanziWriter(currentPracticeChar);
+      const targetEl = document.getElementById("hanzi-writer-target");
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function updatePracticeChar(val) {
+      if (val && val.trim()) {
+        currentPracticeChar = val.trim().charAt(0);
+        loadHanziWriter(currentPracticeChar);
+      }
+    }
 function printA4Sheet() {
   const ch = currentPracticeChar || "道";
   document.getElementById("print-char-label").innerText = ch;

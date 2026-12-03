@@ -390,11 +390,25 @@
       Bấm vào bất kỳ chữ Hán nào ở phần dịch phía trên hoặc nhập chữ vào ô bên dưới để luyện viết theo khung ô chữ Mễ (米) và in mẫu tập tô ra giấy A4.
     </p>
 
+   <!-- Hàng nút chọn nhanh dành cho người mới chưa biết chữ Hán -->
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center;">
+      <span style="font-size:13px; color:#78350f; font-weight:bold;">Chọn nhanh:</span>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('道')">道 (Đạo)</button>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('心')">心 (Tâm)</button>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('佛')">佛 (Phật)</button>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('禪')">禪 (Thiền)</button>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('忍')">忍 (Nhẫn)</button>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('孝')">孝 (Hiếu)</button>
+      <button class="btn" style="padding:4px 8px; font-size:13px; background:#fef3c7; border:1px solid #f59e0b; color:#78350f;" onclick="selectCharToPractice('安')">安 (An)</button>
+    </div>
+
+    <!-- Ô nhập tiếng Việt hoặc chữ Hán -->
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
-      <input type="text" id="practice-char-input" value="道" maxlength="1" oninput="updatePracticeChar(this.value)" style="width:65px; text-align:center; font-size:24px; font-weight:bold; padding:4px; border:1px solid #d6d3d1; border-radius:6px;">
+      <input type="text" id="practice-char-input" value="道" placeholder="Gõ tiếng Việt (vd: tâm, phật)..." onkeydown="if(event.key==='Enter') convertVietToHanziAndDraw()" style="width:190px; text-align:center; font-size:16px; font-weight:bold; padding:7px; border:1px solid #d6d3d1; border-radius:6px;">
+      <button class="btn" style="background:#0284c7; color:#fff; border:none;" onclick="convertVietToHanziAndDraw()">🔍 Đổi sang chữ Hán</button>
       <button class="btn btn-primary" onclick="animateStrokeOrder()">▶️ Viết mẫu nét chữ</button>
       <button class="btn" style="background:#d97706; color:#fff; border:none;" onclick="startStrokeQuiz()">✍️ Tập tô theo nét</button>
-      <button class="btn btn-success" onclick="printA4Sheet()">🖨️ In mẫu tập tô Giấy A4</button>
+      <button class="btn btn-success" onclick="printA4Sheet()">🖨️ In mẫu Giấy A4</button>
     </div>
 
     <div class="calligraphy-wrap">
@@ -913,10 +927,54 @@ let writer = null;
       if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function updatePracticeChar(val) {
-      if (val && val.trim()) {
-        currentPracticeChar = val.trim().charAt(0);
+   const vietToHanziMap = {
+      "dao": "道", "đạo": "道", "tam": "心", "tâm": "心", "phat": "佛", "phật": "佛",
+      "thien": "禪", "thiền": "禪", "nhan": "忍", "nhẫn": "忍", "hieu": "孝", "hiếu": "孝",
+      "an": "安", "tinh": "靜", "tịnh": "靜", "tu": "慈", "từ": "慈", "bi": "悲",
+      "tri": "智", "trí": "智", "hue": "慧", "huệ": "慧", "duc": "德", "đức": "德",
+      "phuc": "福", "phúc": "福", "tho": "壽", "thọ": "壽", "nguoi": "人", "người": "人",
+      "troi": "天", "trời": "天", "dia": "地", "đất": "地", "thuy": "水", "nước": "水",
+      "hoa": "火", "lua": "火", "lửa": "火", "moc": "木", "cay": "木", "cây": "木",
+      "kim": "金", "vang": "金", "vàng": "金", "khong": "空", "không": "空",
+      "sac": "色", "sắc": "色", "phap": "法", "pháp": "法", "tang": "僧", "tăng": "僧",
+      "kinh": "經", "chu": "咒", "chú": "咒", "niem": "念", "niệm": "念",
+      "gioi": "戒", "giới": "戒", "dinh": "定", "định": "定", "gia": "家", "nha": "家", "nhà": "家",
+      "quoc": "國", "hoc": "學", "học": "學", "van": "文", "văn": "文", "vo": "武", "võ": "武",
+      "trung": "忠", "tin": "信", "tín": "信", "le": "禮", "lễ": "禮",
+      "nghia": "義", "nghĩa": "義", "liem": "廉", "liêm": "廉", "si": "恥", "sỉ": "恥",
+      "hoa binh": "和", "hòa": "和", "binh": "平", "bình": "平", "minh": "明", "sang": "明", "sáng": "明",
+      "nguyet": "月", "trang": "月", "trăng": "月", "nhat": "日", "mat troi": "日", "mặt trời": "日",
+      "son": "山", "nui": "山", "núi": "山", "xuyen": "川", "song": "川", "sông": "川",
+      "hai": "海", "bien": "海", "biển": "海", "phong": "風", "gio": "風", "gió": "風",
+      "vu": "雨", "mua": "雨", "mưa": "雨", "long": "龍", "rong": "龍", "rồng": "龍",
+      "phuong": "鳳", "phuong hoang": "鳳", "phượng": "鳳", "lien": "蓮", "sen": "蓮",
+      "nam": "南", "bac": "北", "bắc": "北", "dong": "東", "đông": "東", "tay": "西", "tây": "西",
+      "mot": "一", "một": "一", "nhi": "二", "hai so": "二", "ba": "三",
+      "bon": "四", "bốn": "四", "ngu": "五", "nam so": "五", "năm": "五",
+      "luc": "六", "sau": "六", "sáu": "六", "that": "七", "bay": "七", "bảy": "七",
+      "bat": "八", "tam so": "八", "tám": "八", "cuu": "九", "chin": "九", "chín": "九",
+      "thap": "十", "muoi": "十", "mười": "十"
+    };
+
+    function convertVietToHanziAndDraw() {
+      const inputEl = document.getElementById("practice-char-input");
+      if (!inputEl) return;
+      const rawVal = inputEl.value.trim().toLowerCase();
+      if (!rawVal) return;
+
+      if (/[\u4e00-\u9fa5]/.test(rawVal)) {
+        currentPracticeChar = rawVal.charAt(0);
+        inputEl.value = currentPracticeChar;
         loadHanziWriter(currentPracticeChar);
+        return;
+      }
+
+      if (vietToHanziMap[rawVal]) {
+       currentPracticeChar = vietToHanziMap[rawVal];
+        inputEl.value = currentPracticeChar;
+        loadHanziWriter(currentPracticeChar);
+      } else {
+        alert("Chưa có từ '" + rawVal + "' trong danh sách tra nhanh. Bạn hãy thử gõ các từ như: tâm, phật, đạo, thiền, nhẫn, hiếu, an, từ, bi, trí, huệ, sen, nước...");
       }
     }
 function printA4Sheet() {

@@ -1143,18 +1143,36 @@ const vietNameToSuttaUid = {
       if (!uid) return;
      if (statusBar) statusBar.innerText = "⏳ Đang tải trọn bài kinh (" + uid.toUpperCase() + ") từ kho Đại Tạng mở...";
 
-      try {
-        const apiUrl = "https://suttacentral.net" + encodeURIComponent(uid) + "/" + encodeURIComponent(textId);
-        const response = await fetch(apiUrl);
+     try {
+        // Lấy trực tiếp từ kho dữ liệu mở Bilara của SuttaCentral trên GitHub (Không bị chặn CORS, miễn phí 100%)
+        let subPath = "";
+        if (uid.startsWith("dn")) subPath = "dn/" + uid + "_root-" + (textId === "lzh" ? "lzh-sct" : "pli-ms") + ".json";
+        else if (uid.startsWith("mn")) subPath = "mn/" + uid + "_root-" + (textId === "lzh" ? "lzh-sct" : "pli-ms") + ".json";
+        else if (uid.startsWith("sn")) {
+          const folder = uid.split(".")[0];
+          subPath = "sn/" + folder + "/" + uid + "_root-" + (textId === "lzh" ? "lzh-sct" : "pli-ms") + ".json";
+        } else if (uid.startsWith("kp")) {
+          subPath = "kn/kp/" + uid + "_root-" + (textId === "lzh" ? "lzh-sct" : "pli-ms") + ".json";
+        } else if (uid.startsWith("dhp")) {
+          subPath = "kn/dhp/" + uid + "_root-" + (textId === "lzh" ? "lzh-sct" : "pli-ms") + ".json";
+        } else if (uid.startsWith("sa")) {
+          subPath = "sa/" + uid + "_root-lzh-sct.json";
+        } else if (uid.startsWith("ma")) {
+          subPath = "ma/" + uid + "_root-lzh-sct.json";
+        } else if (uid.startsWith("t210")) {
+          subPath = "t/t210/" + uid + "_root-lzh-sct.json";
+        } else {
+          subPath = uid + "_root-pli-ms.json";
+        }
+      
+const githubRawUrl = "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/" + (textId === "lzh" ? "lzh/sct/sutta/" : "pli/ms/sutta/") + subPath
+        const response = await fetch(githubRawUrl);
         if (!response.ok) {
-          throw new Error("Không tìm thấy bài kinh này. Bạn hãy thử gõ tên như: Từ Bi, Hạnh Phúc, Pháp Cú, Phạm Võng, Vô Ngã Tướng...");
+          throw new Error("Không tìm thấy tệp kinh này trên kho mở. Bạn hãy thử chọn bài khác trong danh sách nhé!");
         }
-        const data = await response.json();
-        if (!data.root_text) {
-          throw new Error("Bài kinh này chưa có dữ liệu phân đoạn trực tuyến.");
-        }
+        const rootTextObj = await response.json();
+        const fullText = Object.values(rootTextObj).join(" ").replace(/\s+/g, " ").trim();
 
-        const fullText = Object.values(data.root_text).join(" ").replace(/\s+/g, " ").trim();
         if (!fullText) {
           throw new Error("Nội dung kinh trống.");
         }
@@ -1163,7 +1181,7 @@ const vietNameToSuttaUid = {
         if (dirSelect) {
           dirSelect.value = (textId === "lzh") ? "han-all" : "pali-han";
         }
-        if (statusBar) statusBar.innerText = "✅ Đã tải trọn vẹn bài kinh (" + uid.toUpperCase() + ")!";
+        if (statusBar) statusBar.innerText = "✅ Đã tải trọn vẹn bài kinh (" + uid.toUpperCase() + ") thành công!";
         if (typeof processTranslation === "function") {
           processTranslation();
         }

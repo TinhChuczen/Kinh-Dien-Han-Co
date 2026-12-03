@@ -362,7 +362,7 @@
           <option value="dhp1-20|ms">Kinh Pháp Cú - Phẩm Song Yếu (Pāli)</option>
           <option value="t210.1|lzh">Kinh Pháp Cú - Phẩm Vô Thường (Hán cổ)</option>
         </select>
-        <input type="text" id="sc-custom-uid" placeholder="Hoặc nhập mã kinh (vd: dn1, mn1)..." style="padding:6px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px; width:195px;">
+        <input type="text" id="sc-custom-uid" placeholder="Hoặc gõ tên kinh (vd: Từ Bi, Pháp Cú)..." onkeydown="if(event.key==='Enter') fetchFromSuttaCentral()" style="padding:6px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px; width:215px;">
         <button class="btn" style="background:#0369a1; color:#fff; border:none;" onclick="fetchFromSuttaCentral()">⬇️ Tải Trọn Bài Kinh</button>
       </div>
     <div id="status-bar" style="margin:8px 0; font-size:13px; font-weight:bold; color:#b45309;">Trạng thái: Sẵn sàng (Chế độ Offline + Bộ chia đoạn tự động)</div>
@@ -1085,7 +1085,28 @@ function printA4Sheet() {
         processTranslation();
       }
     }
-async function fetchFromSuttaCentral() {
+const vietNameToSuttaUid = {
+      "chuyen phap luan": "sn56.11|ms", "chuyển pháp luân": "sn56.11|ms",
+      "chuyen phap luan han": "sa379|lzh", "chuyển pháp luân hán": "sa379|lzh",
+      "hanh phuc": "kp5|ms", "hạnh phúc": "kp5|ms", "mangala": "kp5|ms",
+      "tu bi": "kp9|ms", "từ bi": "kp9|ms", "metta": "kp9|ms",
+      "dai niem xu": "dn22|ms", "đại niệm xứ": "dn22|ms",
+      "niem xu": "mn10|ms", "niệm xứ": "mn10|ms", "tu niem xu": "mn10|ms", "tứ niệm xứ": "mn10|ms",
+      "niem xu han": "ma98|lzh", "niệm xứ hán": "ma98|lzh",
+      "nhap xuat tuc": "mn118|ms", "nhập xuất tức": "mn118|ms", "hoi tho": "mn118|ms", "hơi thở": "mn118|ms",
+      "phap cu": "dhp1-20|ms", "pháp cú": "dhp1-20|ms", "song yeu": "dhp1-20|ms", "song yếu": "dhp1-20|ms",
+      "phap cu han": "t210.1|lzh", "pháp cú hán": "t210.1|lzh",
+      "pham vong": "dn1|ms", "phạm võng": "dn1|ms",
+      "sa mon qua": "dn2|ms", "sa môn quả": "dn2|ms",
+      "dai bat niet ban": "dn16|ms", "đại bát niết bàn": "dn16|ms",
+      "giao tho": "dn31|ms", "giáo thọ": "dn31|ms", "thien sinh": "dn31|ms", "thiện sinh": "dn31|ms",
+      "phap mon can ban": "mn1|ms", "pháp môn căn bản": "mn1|ms",
+      "vo nga tuong": "sn22.59|ms", "vô ngã tướng": "sn22.59|ms",
+      "lua chay": "sn35.28|ms", "lửa cháy": "sn35.28|ms",
+      "tam bao": "kp6|ms", "tam bảo": "kp6|ms", "chau bau": "kp6|ms", "châu báu": "kp6|ms"
+    };
+
+    async function fetchFromSuttaCentral() {
       const selectEl = document.getElementById("sc-sutta-select");
       const customEl = document.getElementById("sc-custom-uid");
       const inputBox = document.getElementById("input-text");
@@ -1096,8 +1117,23 @@ async function fetchFromSuttaCentral() {
       let textId = "ms";
 
       if (customEl && customEl.value.trim() !== "") {
-        uid = customEl.value.trim().toLowerCase();
-        textId = uid.startsWith("sa") || uid.startsWith("ma") || uid.startsWith("da") || uid.startsWith("ea") || uid.startsWith("t") ? "lzh" : "ms";
+        const rawInput = customEl.value.trim().toLowerCase();
+        if (vietNameToSuttaUid[rawInput]) {
+          const mapped = vietNameToSuttaUid[rawInput].split("|");
+          uid = mapped[0];
+          textId = mapped[1];
+        } else {
+          // Tìm gần đúng theo từ khóa trong tên kinh tiếng Việt
+          const foundKey = Object.keys(vietNameToSuttaUid).find(k => rawInput.includes(k) || k.includes(rawInput));
+          if (foundKey) {
+            const mapped = vietNameToSuttaUid[foundKey].split("|");
+            uid = mapped[0];
+            textId = mapped[1];
+          } else {
+            uid = rawInput;
+            textId = uid.startsWith("sa") || uid.startsWith("ma") || uid.startsWith("da") || uid.startsWith("ea") || uid.startsWith("t") ? "lzh" : "ms";
+          }
+        }
       } else if (selectEl) {
         const parts = selectEl.value.split("|");
         uid = parts[0];
@@ -1105,13 +1141,13 @@ async function fetchFromSuttaCentral() {
       }
 
       if (!uid) return;
-      if (statusBar) statusBar.innerText = "⏳ Đang kết nối kho Đại Tạng mở SuttaCentral để tải trọn bài kinh (" + uid.toUpperCase() + ")...";
+     if (statusBar) statusBar.innerText = "⏳ Đang tải trọn bài kinh (" + uid.toUpperCase() + ") từ kho Đại Tạng mở...";
 
       try {
-        const apiUrl = "https://suttacentral.net/api/bilarasuttas/" + encodeURIComponent(uid) + "/" + encodeURIComponent(textId);
+        const apiUrl = "https://suttacentral.net" + encodeURIComponent(uid) + "/" + encodeURIComponent(textId);
         const response = await fetch(apiUrl);
         if (!response.ok) {
-          throw new Error("Không tìm thấy mã kinh '" + uid + "' hoặc máy chủ đang bận.");
+          throw new Error("Không tìm thấy bài kinh này. Bạn hãy thử gõ tên như: Từ Bi, Hạnh Phúc, Pháp Cú, Phạm Võng, Vô Ngã Tướng...");
         }
         const data = await response.json();
         if (!data.root_text) {
@@ -1127,15 +1163,15 @@ async function fetchFromSuttaCentral() {
         if (dirSelect) {
           dirSelect.value = (textId === "lzh") ? "han-all" : "pali-han";
         }
-        if (statusBar) statusBar.innerText = "✅ Đã tải trọn vẹn bài kinh " + uid.toUpperCase() + " từ SuttaCentral!";
+        if (statusBar) statusBar.innerText = "✅ Đã tải trọn vẹn bài kinh (" + uid.toUpperCase() + ")!";
         if (typeof processTranslation === "function") {
           processTranslation();
         }
       } catch (err) {
-        if (statusBar) statusBar.innerText = "⚠️ Lỗi tải kinh trực tuyến: " + err.message;
-        alert("Không tải được bài kinh này: " + err.message + "\nBạn hãy kiểm tra lại kết nối mạng hoặc thử chọn một bài kinh khác trong danh sách nhé!");
+        if (statusBar) statusBar.innerText = "⚠️ " + err.message;
+        alert(err.message);
       }
-    } 
+    }
  const RADICALS_214_DATA = [
       { net: "1 nét", list: "一 Nhất (một)|丨 Cổn (nét sổ)|丶 Chủ (điểm/chấm)|丿 Phiệt (nét phẩy)|乙 Ất (can Ất)|亅 Quyết (nét móc)" },
       { net: "2 nét", list: "二 Nhị (hai)|亠 Đầu (nét đầu)|人 Nhân (người)|儿 Nhi (trẻ con)|入 Nhập (vào)|八 Bát (tám)|冂 Quynh (vùng biên)|冖 Mịch (trùm khăn)|冫 Băng (nước đá)|几 Kỷ (ghế nhỏ)|凵 Khảm (há miệng)|刀 Đao (con dao)|力 Lực (sức mạnh)|勹 Bao (bọc lại)|匕 Chủy (cái thìa)|匚 Phương (tủ vuông)|匸 Hệ (che giấu)|十 Thập (mười)|卜 Bốc (xem bói)|卩 Tiết (đốt tre)|厂 Hán (sườn núi)|厶 Tư (riêng tư)|又 Hựu (lại nữa)" },

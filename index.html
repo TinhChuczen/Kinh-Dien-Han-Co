@@ -1,1 +1,886 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7c2d12">
+<title>Hán Cổ &amp; Pāli Điển Tịch - Phật Học Đa Ngôn Ngữ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Serif", "Times New Roman", serif;
+    background-color: #fdf8f0;
+    color: #2c1e16;
+    line-height: 1.6;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+  
+  /* Banner Cài đặt App */
+  #install-banner {
+    background: linear-gradient(135deg, #7c2d12, #9a3412);
+    color: #fffbeb;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(124, 45, 18, 0.2);
+  }
+  #ios-guide-box {
+    display: none;
+    background: #fffbeb;
+    border: 2px solid #d97706;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+    color: #451a03;
+  }
+  #ios-guide-box h3 { color: #b45309; margin-bottom: 6px; font-size: 16px; }
+  #ios-guide-box ol { padding-left: 20px; font-size: 14px; }
 
+  /* Header */
+  header {
+    text-align: center;
+    padding: 20px 12px;
+    background: #fffdf9;
+    border: 1px solid #e7d5b8;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  header h1 { color: #7c2d12; font-size: 24px; margin-bottom: 4px; }
+  header p { color: #78350f; font-size: 14px; }
+
+  /* Card chung */
+  .card {
+    background: #ffffff;
+    border: 1px solid #e7d5b8;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card h2 {
+    color: #7c2d12;
+    font-size: 18px;
+    border-bottom: 1px solid #f3e8d2;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Nút bấm */
+  .btn {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid #d97706;
+    background: #fef3c7;
+    color: #78350f;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    margin: 3px 2px;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: #9a3412; color: #ffffff; border-color: #7c2d12; }
+  .btn-success { background: #15803d; color: #ffffff; border-color: #166534; }
+  .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .btn-light { background: #ffffff; color: #451a03; border-color: #d6d3d1; }
+  /* Từ vựng mẫu */
+  .vocab-display {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    background: #fffbeb;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px dashed #d97706;
+  }
+  .hanzi-big {
+    font-size: 64px;
+    font-weight: bold;
+    color: #7c2d12;
+    width: 96px;
+    height: 96px;
+    line-height: 96px;
+    text-align: center;
+    background: #fff;
+    border: 2px solid #b45309;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .vocab-info { flex: 1; min-width: 220px; }
+
+  /* Form & Input */
+  select, textarea, input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d6c5a9;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fffdf9;
+    color: #1c1917;
+    margin-bottom: 10px;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+
+  /* AI API Box */
+  .ai-panel {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .ai-panel h3 { font-size: 15px; color: #166534; margin-bottom: 6px; }
+  .ai-guide { font-size: 13px; color: #14532d; margin-bottom: 8px; }
+
+  /* Kết quả dịch */
+  .hanzi-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .char-tile {
+    display: inline-block;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    font-size: 26px;
+    background: #fffbeb;
+    border: 1px solid #d97706;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #7c2d12;
+  }
+  .char-tile:hover { background: #fde68a; }
+  .result-block {
+    background: #fafaf9;
+    border-left: 4px solid #9a3412;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 0 8px 8px 0;
+  }
+  .result-title { font-weight: bold; color: #7c2d12; font-size: 14px; margin-bottom: 4px; }
+
+  /* Khu vực luyện viết thư pháp */
+  .calligraphy-wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .canvas-box {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border: 2px solid #9a3412;
+    background: #ffffff;
+    border-radius: 8px;
+    touch-action: none;
+  }
+  canvas { display: block; border-radius: 6px; cursor: crosshair; }
+
+  /* Tùy hỷ */
+  .donate-box {
+    background: linear-gradient(to bottom, #fffbeb, #fef3c7);
+    border: 1px solid #f59e0b;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .qr-placeholder {
+    display: inline-block;
+    padding: 12px;
+    background: #ffffff;
+    border: 2px dashed #b45309;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #78350f;
+  }
+
+  /* Chế độ In A4 */
+  #print-sheet-area { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #print-sheet-area, #print-sheet-area * { visibility: visible; }
+    #print-sheet-area {
+      display: block !important;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: #fff;
+      padding: 10mm;
+    }
+    .a4-header { text-align: center; margin-bottom: 10px; border-bottom: 2px solid #000; padding-bottom: 6px; }
+    .a4-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+    .a4-cell {
+      width: 16mm;
+      height: 16mm;
+      border: 1px solid #333;
+      position: relative;
+      text-align: center;
+      line-height: 16mm;
+      font-size: 11mm;
+      color: #cccccc;
+      font-family: "Noto Serif CJK TC", "PMingLiU", "SimSun", serif;
+      background-image: linear-gradient(to right, transparent 49%, #e5e5e5 50%, transparent 51%),
+                        linear-gradient(to bottom, transparent 49%, #e5e5e5 50%, transparent 51%);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Thanh cài đặt App 1 chạm -->
+  <div id="install-banner">
+    <div>
+      <strong>☸ Cài đặt ứng dụng Hán Cổ &amp; Pāli</strong><br>
+      <small>Tra cứu kinh điển nhanh chóng, chạy mượt cả khi ngoại tuyến (Offline) &amp; máy đời cũ.</small>
+    </div>
+    <div>
+      <button class="btn" id="btn-install-app" onclick="triggerInstall()">📲 Cài Đặt App</button>
+    </div>
+  </div>
+
+  <!-- Hướng dẫn cài đặt trên iPhone / iPad -->
+  <div id="ios-guide-box">
+    <h3>📲 Hướng Dẫn Cài Đặt Lên Màn Hình Chính (iPhone / iPad)</h3>
+    <ol>
+      <li>Bấm vào nút <strong>Chia sẻ (Share)</strong> ở thanh công cụ trình duyệt Safari.</li>
+      <li>Cuộn xuống và chọn mục <strong>"Thêm vào MH chính" (Add to Home Screen)</strong>.</li>
+      <li>Bấm <strong>"Thêm" (Add)</strong> ở góc trên bên phải để hoàn tất.</li>
+    </ol>
+    <div style="margin-top:8px;">
+      <button class="btn btn-primary" onclick="document.getElementById('ios-guide-box').style.display='none'">Đã Hiểu</button>
+    </div>
+  </div>
+
+  <!-- Tiêu đề -->
+  <header>
+    <h1>☸ Hán Cổ &amp; Pāli Điển Tịch</h1>
+    <p>Tra cứu Kinh điển Phật học • Phiên âm Đa ngữ • AI Dịch thuật &amp; OCR • Luyện thư pháp Hán cổ</p>
+  </header>
+  <!-- Từ vựng mẫu -->
+  <div class="card">
+    <h2>🖌 Thư Pháp Kinh Điển • Từ Vựng Mẫu</h2>
+    <div class="vocab-display">
+      <div class="hanzi-big" id="sample-char" onclick="selectCharForPractice(this.innerText)" title="Bấm để tập viết">道</div>
+      <div class="vocab-info">
+        <div style="font-size:18px; font-weight:bold; color:#7c2d12;" id="sample-title">道 (Đạo)</div>
+        <div><strong>Pāli:</strong> <span id="sample-pali">Magga</span></div>
+        <div><strong>Nghĩa Việt (Phật học):</strong> <span id="sample-vi">Con đường giác ngộ, chân lý, quy luật tự nhiên</span></div>
+        <div><strong>Nghĩa Anh:</strong> <span id="sample-en">The Way, Noble Path, Truth</span></div>
+        <div style="margin-top:8px;">
+          <button class="btn" onclick="speakText(document.getElementById('sample-char').innerText, 'zh-TW', 0.9)">🔊 Đọc Hán (Vừa)</button>
+          <button class="btn" onclick="speakText(document.getElementById('sample-char').innerText, 'zh-TW', 0.55)">🐢 Đọc Hán (Chậm)</button>
+          <button class="btn" onclick="speakText(document.getElementById('sample-pali').innerText, 'en-US', 0.9)">🔊 Đọc Pāli (Vừa)</button>
+          <button class="btn" onclick="speakText(document.getElementById('sample-pali').innerText, 'en-US', 0.55)">🐢 Đọc Pāli (Chậm)</button>
+          <button class="btn btn-primary" onclick="nextSampleVocab()">⏭ Chữ Kinh Tiếp Theo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mục 1: Dịch thuật & Phân tích kinh sách -->
+  <div class="card">
+    <h2>📜 1. Dịch Thuật &amp; Phân Tích Kinh Sách Đa Ngôn Ngữ</h2>
+
+    <!-- Chế độ AI Chuyên Sâu & OCR -->
+    <div class="ai-panel">
+      <h3>🤖 Chế Độ AI Chuyên Sâu Phật Học &amp; Quét Ảnh Trang Sách (OCR)</h3>
+      <div class="ai-guide">
+        <strong>Mặc định chạy ngay không cần mã khóa</strong> (từ điển cốt lõi + chia đoạn tự động). Để mở khóa dịch phân tích triết lý sâu &amp; nhận diện chữ Hán từ ảnh chụp trang kinh, hãy dán <strong>Gemini API Key miễn phí</strong> (lưu an toàn ngay trên máy của bạn):<br>
+        <em>Hướng dẫn 3 bước: (1) Truy cập Google AI Studio ➔ (2) Bấm "Create API key" ➔ (3) Dán mã vào ô dưới đây và bấm Lưu.</em>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <input type="password" id="gemini-api-key" placeholder="Dán mã Gemini API Key của bạn tại đây (tùy chọn)..." style="flex:1; min-width:200px; margin-bottom:0;">
+        <button class="btn btn-success" onclick="saveApiKey()">💾 Lưu Mã Key</button>
+        <button class="btn btn-danger" onclick="clearApiKey()">🗑 Xóa Key</button>
+      </div>
+      <div style="margin-top:8px;">
+        <label style="font-size:13px; font-weight:bold; color:#166534;">📷 Chụp hoặc tải ảnh trang sách Hán cổ (cần có API Key):</label>
+        <input type="file" id="ocr-image-input" accept="image/*" onchange="handleOcrImage(event)" style="font-size:13px; margin-top:4px;">
+      </div>
+    </div>
+
+    <label for="direction-select" style="font-weight:bold; font-size:14px;">Chọn chiều dịch thuật:</label>
+    <select id="direction-select">
+      <option value="han-all">🀄 Hán Cổ ➔ Phiên âm Hán Việt, Pāli, Anh, Việt</option>
+      <option value="vi-han">🇻🇳 Tiếng Việt ➔ Thuật ngữ Hán Cổ &amp; Pāli</option>
+      <option value="en-han">🇬🇧 Tiếng Anh ➔ Thuật ngữ Hán Cổ &amp; Pāli</option>
+      <option value="pali-han">☸ Tiếng Pāli ➔ Hán Cổ &amp; Nghĩa Việt</option>
+    </select>
+
+    <textarea id="input-text" placeholder="Nhập đoạn kinh Hán cổ, tiếng Việt, tiếng Anh hoặc tiếng Pāli (hệ thống tự động chia nhỏ văn bản dài để xử lý trọn vẹn không giới hạn độ dài)...">觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。</textarea>
+
+    <div style="margin-bottom:6px;">
+      <button class="btn btn-primary" onclick="processTranslation()">🔍 Tra Cứu &amp; Dịch Chuẩn Phật Học</button>
+      <button class="btn btn-danger" onclick="clearInput()">🗑 Xóa Nội Dung</button>
+    </div>
+
+    <!-- Kho Kinh Điển Nạp Nhanh (9 bộ kinh/chú tiêu biểu) -->
+    <div style="background:#fffbeb; padding:10px; border-radius:8px; border:1px solid #fde68a; margin-bottom:8px;">
+      <div style="font-size:13px; font-weight:bold; color:#78350f; margin-bottom:4px;">📚 Nạp nhanh kinh điển mẫu vào khung dịch:</div>
+      <button class="btn" onclick="loadSutra('batnha')">📖 Bát Nhã Tâm Kinh</button>
+      <button class="btn" onclick="loadSutra('adida')">🪷 Kinh A Di Đà (Trích)</button>
+      <button class="btn" onclick="loadSutra('daibi')">🙏 Chú Đại Bi (Thiên Thủ)</button>
+      <button class="btn" onclick="loadSutra('kimcang')">💎 Kinh Kim Cang (Trích)</button>
+      <button class="btn" onclick="loadSutra('phaphoa')">🌸 Kinh Pháp Hoa • Phẩm Phổ Môn</button>
+      <button class="btn" onclick="loadSutra('duocsu')">🌿 Kinh Dược Sư &amp; Chú Dược Sư</button>
+      <button class="btn" onclick="loadSutra('diatang')">🔔 Kinh Địa Tạng (Trích &amp; Tâm Chú)</button>
+      <button class="btn" onclick="loadSutra('langnghiem')">☀️ Tâm Chú Lăng Nghiêm &amp; Kệ</button>
+      <button class="btn" onclick="loadSutra('samhoi')">🕯 Văn Sám Hối Sáu Căn (Lục Căn)</button>
+    </div>
+
+    <div id="status-bar" style="margin:8px 0; font-size:13px; font-weight:bold; color:#b45309;">Trạng thái: Sẵn sàng (Chế độ Offline + Bộ chia đoạn tự động)</div>
+
+    <!-- Kết quả -->
+    <div id="translation-output">
+      <div class="result-block">
+        <div class="result-title">🀄 Văn Bản Hán Cổ (Phồn Thể) — Bấm vào từng chữ để tập viết ở Mục 2:</div>
+        <div style="margin-bottom:6px;">
+          <button class="btn" onclick="speakText(currentHanText, 'zh-TW', 0.9)">🔊 Đọc Nhanh Vừa</button>
+          <button class="btn" onclick="speakText(currentHanText, 'zh-TW', 0.55)">🐢 Đọc Chậm</button>
+        </div>
+        <div class="hanzi-grid" id="hanzi-tiles"></div>
+      </div>
+
+      <div class="result-block">
+        <div class="result-title">🗣 Phiên Âm Hán Việt &amp; Cách Đọc</div>
+        <div id="out-hanviet">Quan Tự Tại Bồ Tát, hành thâm Bát Nhã Ba La Mật Đa thời, chiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách.</div>
+      </div>
+
+      <div class="result-block">
+        <div class="result-title">☸ Thuật Ngữ &amp; Câu Tiếng Pāli</div>
+        <div style="margin-bottom:4px;">
+          <button class="btn" onclick="speakText(document.getElementById('out-pali').innerText, 'en-US', 0.9)">🔊 Đọc Pāli Vừa</button>
+          <button class="btn" onclick="speakText(document.getElementById('out-pali').innerText, 'en-US', 0.55)">🐢 Đọc Pāli Chậm</button>
+        </div>
+        <div id="out-pali">Avalokiteśvara Bodhisattva • Paññāpāramitā • Pañcakkhandhā Suññatā</div>
+      </div>
+
+      <div class="result-block">
+        <div class="result-title">🇻🇳 Nghĩa &amp; Diễn Giải Phật Học (Tiếng Việt)</div>
+        <div style="margin-bottom:4px;">
+          <button class="btn" onclick="speakText(document.getElementById('out-vi').innerText, 'vi-VN', 0.95)">🔊 Nghe Diễn Giải Vừa</button>
+          <button class="btn" onclick="speakText(document.getElementById('out-vi').innerText, 'vi-VN', 0.65)">🐢 Nghe Diễn Giải Chậm</button>
+        </div>
+        <div id="out-vi">Bồ Tát Quán Tự Tại khi thực hành sâu xa trí tuệ Bát Nhã Ba La Mật Đa, soi thấy năm uẩn (sắc, thọ, tưởng, hành, thức) đều có tự tính không, liền vượt qua hết thảy khổ đau ách nạn.</div>
+      </div>
+
+      <div class="result-block">
+        <div class="result-title">🇬🇧 Nghĩa Phật Học Quốc Tế (English)</div>
+        <div style="margin-bottom:4px;">
+          <button class="btn" onclick="speakText(document.getElementById('out-en').innerText, 'en-US', 0.95)">🔊 Đọc Anh Vừa</button>
+          <button class="btn" onclick="speakText(document.getElementById('out-en').innerText, 'en-US', 0.65)">🐢 Đọc Anh Chậm</button>
+        </div>
+        <div id="out-en">When Bodhisattva Avalokiteshvara was practicing the profound Perfection of Wisdom, he illuminated the five aggregates and saw that they are all empty, thus transcending all suffering and distress.</div>
+      </div>
+    </div>
+  </div>
+  <!-- Mục 2: Luyện viết thư pháp Hán cổ & In tập tô A4 -->
+  <div class="card">
+    <h2>✍️ 2. Luyện Viết Thư Pháp Hán Cổ &amp; In Tập Tô Giấy A4</h2>
+    <p style="font-size:14px; color:#57534e; margin-bottom:10px;">
+      Bấm vào bất kỳ chữ Hán nào ở phần dịch phía trên hoặc nhập chữ vào ô bên dưới để luyện viết theo khung ô chữ Mễ (米) và in mẫu tập tô ra giấy A4.
+    </p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <input type="text" id="practice-char-input" value="道" maxlength="1" style="width:70px; text-align:center; font-size:24px; font-weight:bold; margin-bottom:0;" oninput="updatePracticeChar(this.value)">
+      <button class="btn btn-primary" onclick="clearCanvas()">🧹 Xóa Nét Vẽ</button>
+      <button class="btn btn-success" onclick="printA4Sheet()">🖨 In Mẫu Tập Tô Giấy A4</button>
+    </div>
+
+    <div class="calligraphy-wrap">
+      <div class="canvas-box">
+        <canvas id="writing-canvas" width="256" height="256"></canvas>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px;">
+          <div style="font-weight:bold; color:#78350f; margin-bottom:6px;">📌 Hướng dẫn luyện bút:</div>
+          <ul style="font-size:13px; color:#44403c; padding-left:18px; line-height:1.6;">
+            <li><strong>Nguyên tắc bút thuận:</strong> Ngang trước sổ sau, phẩy trước mác sau, trên trước dưới sau, trái trước phải sau.</li>
+            <li><strong>Khung chữ Mễ (米):</strong> Giúp căn chỉnh tâm chữ cân đối, tránh lệch nét khi viết Hán tự cổ.</li>
+            <li><strong>In tập tô A4:</strong> Bấm nút màu xanh để xuất trang ô vuông mờ chuẩn khổ A4 dùng cho bút lông hoặc bút chì.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mục 3: Góc Hộ Trì & Tùy Hỷ Công Đức -->
+  <div class="card">
+    <h2>🪷 3. Góc Hộ Trì &amp; Tùy Hỷ Công Đức</h2>
+    <div class="donate-box">
+      <p style="font-size:15px; color:#78350f; font-weight:bold; margin-bottom:6px;">
+        Ứng dụng được phát triển phi lợi nhuận phục vụ cộng đồng nghiên cứu Phật học &amp; Hán Nôm.
+      </p>
+      <p style="font-size:13px; color:#57534e;">
+        Mọi sự phát tâm tùy hỷ đều được dùng để duy trì kho dữ liệu kinh điển mở và phát triển thêm các bộ từ điển Pāli - Phạn - Hán cổ.
+      </p>
+      <div class="qr-placeholder">
+        <strong>🙏 Nam Mô Hoan Hỷ Tạng Bồ Tát Ma Ha Tát 🙏</strong><br>
+        <em>(Bạn có thể thay khung này bằng ảnh mã QR ngân hàng/ví điện tử của riêng mình nếu chia sẻ bản dựng này)</em>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Khu vực ẩn dùng riêng cho chế độ In Giấy A4 -->
+<div id="print-sheet-area">
+  <div class="a4-header">
+    <h2 style="margin:0; font-size:18pt;">PHIẾU LUYỆN VIẾT THƯ PHÁP HÁN CỔ ĐIỂN TỊCH</h2>
+    <p style="margin:4px 0 0 0; font-size:11pt;">Chữ luyện tập: <strong id="print-char-label">道</strong> — Khung ô chữ Thập chuẩn A4</p>
+  </div>
+  <div class="a4-grid" id="a4-cells-container"></div>
+</div>
+
+<script>
+/* =========================================================
+   1. KHO DỮ LIỆU TỪ VỰNG MẪU & 9 BỘ KINH ĐIỂN PHẬT HỌC
+   ========================================================= */
+const SAMPLE_VOCAB = [
+  { char: "道", hv: "Đạo", pali: "Magga", vi: "Con đường giác ngộ, chân lý, quy luật tự nhiên", en: "The Way, Noble Path, Truth" },
+  { char: "禪", hv: "Thiền", pali: "Jhāna", vi: "Tĩnh lặng, định tâm, quán chiếu nội tâm", en: "Meditation, Dhyana, Concentration" },
+  { char: "空", hv: "Không", pali: "Suññatā", vi: "Tánh Không, không có tự ngã cố định, duyên khởi", en: "Emptiness, Shunyata, Interdependence" },
+  { char: "覺", hv: "Giác", pali: "Bodhi", vi: "Tỉnh thức, giác ngộ chân lý tối thượng", en: "Awakening, Enlightenment" },
+  { char: "悲", hv: "Bi", pali: "Karuṇā", vi: "Lòng thương xót cứu khổ chúng sinh", en: "Compassion, Empathy" },
+  { char: "慧", hv: "Huệ", pali: "Paññā", vi: "Trí tuệ thấu suốt thực tại vô thường", en: "Wisdom, Insight" },
+  { char: "忍", hv: "Nhẫn", pali: "Khanti", vi: "Nhẫn nhục, kiên trì, bao dung trước nghịch cảnh", en: "Patience, Forbearance" },
+  { char: "戒", hv: "Giới", pali: "Sīla", vi: "Giới luật, kỷ cương đạo đức giữ thân tâm thanh tịnh", en: "Precepts, Moral Discipline" }
+];
+let currentVocabIdx = 0;
+
+const SUTRA_LIBRARY = {
+  batnha: {
+    han: "觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。舍利子，色不異空，空不異色，色即是空，空即是色，受想行識，亦復如是。",
+    hv: "Quan Tự Tại Bồ Tát, hành thâm Bát Nhã Ba La Mật Đa thời, chiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách. Xá Lợi Tử, sắc bất dị không, không bất dị sắc, sắc tức thị không, không tức thị sắc, thọ tưởng hành thức, diệc phục như thị.",
+    pali: "Avalokiteśvara Bodhisattva • Paññāpāramitā • Rūpaṃ suññatā, suññatā eva rūpaṃ",
+    vi: "Bồ Tát Quán Tự Tại khi thực hành sâu xa trí tuệ Bát Nhã Ba La Mật Đa, soi thấy năm uẩn đều có tự tính không, liền vượt qua hết thảy khổ đau ách nạn. Này Xá Lợi Tử, sắc chẳng khác không, không chẳng khác sắc; sắc chính là không, không chính là sắc; thọ, tưởng, hành, thức cũng đều như thế.",
+    han: "若有無量百千萬億眾生受諸苦惱，聞是觀世音菩薩，一心稱名，觀世音菩薩即時觀其音聲，皆得解脫。",
+    hv: "Nhược hữu vô lượng bách thiên vạn ức chúng sinh thọ chư khổ não, văn thị Quán Thế Âm Bồ Tát, nhất tâm xưng danh, Quán Thế Âm Bồ Tát tức thời quán kỳ âm thanh, giai đắc giải thoát.",
+    pali: "Avalokiteśvara • Dukkhanirodha • Vimutti",
+    vi: "Nếu có vô lượng trăm nghìn vạn ức chúng sinh chịu các nỗi khổ não, nghe danh hiệu Bồ Tát Quán Thế Âm này mà nhất tâm xưng niệm, thì Bồ Tát Quán Thế Âm tức thời lắng nghe âm thanh ấy, khiến tất cả đều được giải thoát.",
+    en: "If countless hundreds of thousands of myriads of living beings experiencing suffering hear of Bodhisattva Avalokiteshvara and single-mindedly call upon his name, Avalokiteshvara will immediately perceive their voices and all will gain liberation."
+  },
+  duocsu: {
+    han: "南無薄伽伐帝，鞞殺社，窶嚕薛琉璃，鉢喇婆，喝囉闍也，怛他揭多也，阿囉喝帝，三藐三勃陀耶。",
+    hv: "Nam mô Bạc Già Phạt Đế, Bệ Sát Xã, Lũ Rô Bệ Lưu Ly, Bát Lạt Bà, Hắc Ra Xà Dã, Đát Tha Yết Đa Dã, A Ra Hắc Đế, Tam Miệu Tam Bột Đà Dã.",
+    pali: "Namo Bhagavate Bhaiṣajyaguru Vaiḍūryaprabharājāya Tathāgatāya Arhate Samyaksambuddhāya",
+    vi: "Kính lễ Đức Thế Tôn Dược Sư Lưu Ly Quang Vương Như Lai, Ứng Cúng, Chánh Biến Tri (Đấng Thầy Thuốc tối thượng có ánh sáng ngọc lưu ly chữa lành mọi bệnh khổ thân tâm).",
+    en: "Homage to the Blessed One, the Medicine Master, King of Lapis Lazuli Radiance, the Tathagata, the Arhat, the Perfectly Enlightened One."
+  },
+  diatang: {
+    han: "地獄不空，誓不成佛；眾生度盡，方證菩提。唵，缽囉末鄰陀寧，娑婆訶。",
+    hv: "Địa ngục bất không, thệ bất thành Phật; chúng sinh độ tận, phương chứng Bồ Đề. Án, bát ra mạt lân đà ninh, ta bà ha.",
+    pali: "Kṣitigarbha Bodhisattva • Mahāpaṇidhāna • Bodhi",
+    vi: "Nếu địa ngục chưa trống không thì thề chưa thành Phật; đợi khi độ hết thảy chúng sinh xong mới chứng quả Bồ Đề. Tâm chú diệt định nghiệp: Om Pramardani Svaha.",
+    en: "Until the hells are emptied, I vow not to become a Buddha; only when all sentient beings are liberated shall I realize Bodhi."
+  },
+  langnghiem: {
+    han: "妙湛總持不動尊，首楞嚴王世希有，銷我億劫顛倒想，不歷僧祇獲法身。",
+    hv: "Diệu trạm tổng trì bất động tôn, Thủ Lăng Nghiêm Vương thế hy hữu, tiêu ngã ức kiếp điên đảo tưởng, bất lịch tăng kỳ hoạch Pháp thân.",
+    pali: "Śūraṅgama Samādhi • Dharmakāya • Citta-samādhi",
+    vi: "Đấng Bất Động Tôn nhiệm mầu tĩnh lặng nắm giữ tất cả pháp, Vua của định Thủ Lăng Nghiêm trên đời hiếm có, xin tiêu trừ vọng tưởng điên đảo nhiều ức kiếp của con, chẳng phải trải qua vô số kiếp mà chứng được Pháp thân thanh tịnh.",
+    en: "O Wonderfully Profound and Unmoving Honored One, King of the Shurangama Samadhi rare in the world, dissolve my inverted thoughts accumulated over billions of eons, so I may attain the Dharmakaya without passing through countless kalpas."
+  },
+  samhoi: {
+    han: "往昔所造諸惡業，皆由無始貪瞋癡，從身語意之所生，一切我今皆懺悔。",
+    hv: "Vãng tích sở tạo chư ác nghiệp, giai do vô thủy tham sân si, từ thân ngữ ý chi sở sinh, nhất thiết ngã kim giai sám hối.",
+    pali: "Lobha • Dosa • Moha • Kāya-vacī-manokamma • Accayadesanā",
+    vi: "Xưa kia đã tạo bao ác nghiệp, đều bởi vô thủy tham, sân, si; từ thân, miệng, ý mà phát sinh, tất cả nay con xin thành tâm sám hối.",
+    en: "All the unwholesome karma I have created in the past, born from beginningless greed, hatred, and delusion, arising through body, speech, and mind—all of these I now sincerely repent."
+  }
+};
+
+/* 2. TỪ ĐIỂN CỐT LÕI OFFLINE */
+const CORE_DICT = {
+  "觀": { hv: "Quan/Quán", pali: "Vipassanā", vi: "quán chiếu, nhìn sâu", en: "contemplate" },
+  "自": { hv: "Tự", pali: "Atta", vi: "tự thân, chính mình", en: "self" },
+  "在": { hv: "Tại", pali: "Ṭhita", vi: "tự tại, hiện hữu", en: "ease/existence" },
+  "菩": { hv: "Bồ", pali: "Bodhi", vi: "giác ngộ", en: "enlightenment" },
+  "薩": { hv: "Tát", pali: "Satta", vi: "chúng sinh hữu tình", en: "being" },
+  "行": { hv: "Hành", pali: "Saṅkhāra", vi: "thực hành, vận hành", en: "practice/formations" },
+  "深": { hv: "Thâm", pali: "Gambhīra", vi: "sâu xa, thâm diệu", en: "profound" },
+  "般": { hv: "Bát", pali: "Paññā", vi: "trí tuệ", en: "wisdom" },
+  "若": { hv: "Nhã", pali: "Paññā", vi: "trí tuệ siêu việt", en: "transcendent wisdom" },
+  "波": { hv: "Ba", pali: "Pāramī", vi: "bờ bên kia", en: "beyond" },
+  "羅": { hv: "La", pali: "Pāramī", vi: "đáo bỉ ngạn", en: "perfection" },
+  "蜜": { hv: "Mật", pali: "Pāramitā", vi: "viên mãn", en: "perfection" },
+  "多": { hv: "Đa", pali: "Bahu", vi: "nhiều, trọn vẹn", en: "many/complete" },
+  "時": { hv: "Thời", pali: "Samaya", vi: "khi ấy, thời điểm", en: "time/when" },
+  "照": { hv: "Chiếu", pali: "Obhāsa", vi: "soi sáng", en: "illuminate" },
+  "見": { hv: "Kiến", pali: "Dassana", vi: "thấy biết", en: "perceive" },
+  "五": { hv: "Ngũ", pali: "Pañca", vi: "năm", en: "five" },
+  "蘊": { hv: "Uẩn", pali: "Khandha", vi: "nhóm hợp thành", en: "aggregates" },
+  "皆": { hv: "Giai", pali: "Sabbe", vi: "đều, tất cả", en: "all" },
+  "空": { hv: "Không", pali: "Suññatā", vi: "tánh không", en: "empty" },
+  "度": { hv: "Độ", pali: "Tarati", vi: "vượt qua, cứu độ", en: "transcend" },
+  "一": { hv: "Nhất", pali: "Eka", vi: "một, đồng nhất", en: "one" },
+  "切": { hv: "Thiết", pali: "Sabba", vi: "hết thảy", en: "all" },
+  "苦": { hv: "Khổ", pali: "Dukkha", vi: "khổ đau, bất toại nguyện", en: "suffering" },
+  "厄": { hv: "Ách", pali: "Upaddava", vi: "tai ách, chướng ngại", en: "distress" },
+  "佛": { hv: "Phật", pali: "Buddha", vi: "Đấng Giác Ngộ", en: "Buddha" },
+  "法": { hv: "Pháp", pali: "Dhamma", vi: "chân lý, giáo pháp", en: "Dharma" },
+  "僧": { hv: "Tăng", pali: "Saṅgha", vi: "đoàn thể hòa hợp", en: "Sangha" },
+  "心": { hv: "Tâm", pali: "Citta", vi: "tâm thức, trái tim", en: "mind/heart" },
+  "經": { hv: "Kinh", pali: "Sutta", vi: "kinh điển", en: "sutra" },
+  "道": { hv: "Đạo", pali: "Magga", vi: "con đường giác ngộ", en: "path" },
+  "禪": { hv: "Thiền", pali: "Jhāna", vi: "thiền định", en: "meditation" },
+  "無": { hv: "Vô", pali: "Na/A-", vi: "không có", en: "non/without" },
+  "常": { hv: "Thường", pali: "Nicca", vi: "vĩnh cửu", en: "permanent" },
+  "我": { hv: "Ngã", pali: "Attā", vi: "cái tôi", en: "self" },
+  "淨": { hv: "Tịnh", pali: "Suddhi", vi: "thanh tịnh", en: "pure" },
+  "色": { hv: "Sắc", pali: "Rūpa", vi: "vật chất, hình sắc", en: "form" },
+  "受": { hv: "Thọ", pali: "Vedanā", vi: "cảm giác", en: "feeling" },
+  "想": { hv: "Tưởng", pali: "Saññā", vi: "tri giác, suy tưởng", en: "perception" },
+  "識": { hv: "Thức", pali: "Viññāṇa", vi: "nhận thức", en: "consciousness" },
+  "慈": { hv: "Từ", pali: "Mettā", vi: "tình thương ban vui", en: "loving-kindness" },
+  "悲": { hv: "Bi", pali: "Karuṇā", vi: "lòng thương cứu khổ", en: "compassion" },
+  "喜": { hv: "Hỷ", pali: "Muditā", vi: "vui theo điều lành", en: "sympathetic joy" },
+  "捨": { hv: "Xả", pali: "Upekkhā", vi: "buông xả, bình tâm", en: "equanimity" },
+  "戒": { hv: "Giới", pali: "Sīla", vi: "giới luật", en: "precepts" },
+  "定": { hv: "Định", pali: "Samādhi", vi: "thiền định", en: "concentration" },
+  "慧": { hv: "Huệ", pali: "Paññā", vi: "trí tuệ", en: "wisdom" },
+  "涅": { hv: "Niết", pali: "Nibbāna", vi: "tịch diệt phiền não", en: "Nirvana" },
+  "槃": { hv: "Bàn", pali: "Nibbāna", vi: "giải thoát tối hậu", en: "Nirvana" },
+  "業": { hv: "Nghiệp", pali: "Kamma", vi: "hành động tạo tác", en: "karma" },
+  "因": { hv: "Nhân", pali: "Hetu", vi: "nguyên nhân", en: "cause" },
+  "緣": { hv: "Duyên", pali: "Paccaya", vi: "điều kiện trợ duyên", en: "condition" },
+  "果": { hv: "Quả", pali: "Phala", vi: "kết quả", en: "fruit/effect" },
+  "南": { hv: "Nam", pali: "Namo", vi: "kính lễ (trong Nam Mô)", en: "homage" },
+  "阿": { hv: "A", pali: "A", vi: "vô (tiền tố phủ định)", en: "non" },
+  "彌": { hv: "Di", pali: "Amita", vi: "vô lượng", en: "immeasurable" },
+  "陀": { hv: "Đà", pali: "Ābha", vi: "ánh sáng, thọ mạng", en: "light/life" }
+};
+  let currentHanText = "觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。";
+
+/* 3. KHỞI TẠO & CÀI ĐẶT PWA / API KEY */
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("install-banner").style.display = "flex";
+});
+
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById("install-banner").style.display = "none";
+    });
+  } else {
+    document.getElementById("ios-guide-box").style.display = "block";
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+  const isInStandalone = ("standalone" in window.navigator) && window.navigator.standalone;
+  if (isIos && !isInStandalone) {
+    document.getElementById("install-banner").style.display = "flex";
+  }
+  const savedKey = localStorage.getItem("gemini_buddhist_api_key");
+  if (savedKey) document.getElementById("gemini-api-key").value = savedKey;
+  renderHanziTiles(currentHanText);
+  initCalligraphyCanvas();
+});
+
+function saveApiKey() {
+  const val = document.getElementById("gemini-api-key").value.trim();
+  if (!val) { alert("Vui lòng nhập mã Gemini API Key trước khi lưu."); return; }
+  localStorage.setItem("gemini_buddhist_api_key", val);
+  document.getElementById("status-bar").innerText = "Trạng thái: Đã lưu Gemini API Key an toàn trên thiết bị!";
+}
+
+function clearApiKey() {
+  localStorage.removeItem("gemini_buddhist_api_key");
+  document.getElementById("gemini-api-key").value = "";
+  document.getElementById("status-bar").innerText = "Trạng thái: Đã xóa API Key. Đang dùng chế độ Offline.";
+}
+
+/* 4. ĐỌC PHÁT ÂM & TỪ VỰNG MẪU */
+function speakText(text, lang, rate) {
+  if (!("speechSynthesis" in window)) { alert("Trình duyệt chưa hỗ trợ đọc tự động."); return; }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text.replace(/[•\[\]\(\)]/g, " "));
+  utter.lang = lang;
+  utter.rate = rate || 0.9;
+  window.speechSynthesis.speak(utter);
+}
+
+function nextSampleVocab() {
+  currentVocabIdx = (currentVocabIdx + 1) % SAMPLE_VOCAB.length;
+  const item = SAMPLE_VOCAB[currentVocabIdx];
+  document.getElementById("sample-char").innerText = item.char;
+  document.getElementById("sample-title").innerText = `${item.char} (${item.hv})`;
+  document.getElementById("sample-pali").innerText = item.pali;
+  document.getElementById("sample-vi").innerText = item.vi;
+  document.getElementById("sample-en").innerText = item.en;
+}
+
+/* 5. NẠP KINH ĐIỂN & LƯỚI CHỮ HÁN */
+function loadSutra(key) {
+  const s = SUTRA_LIBRARY[key];
+  if (!s) return;
+  document.getElementById("direction-select").value = "han-all";
+  document.getElementById("input-text").value = s.han;
+  currentHanText = s.han;
+  renderHanziTiles(s.han);
+  document.getElementById("out-hanviet").innerText = s.hv;
+  document.getElementById("out-pali").innerText = s.pali;
+  document.getElementById("out-vi").innerText = s.vi;
+  document.getElementById("out-en").innerText = s.en;
+  document.getElementById("status-bar").innerText = "Trạng thái: Đã nạp bản dịch chuẩn Phật học.";
+}
+
+function clearInput() {
+  document.getElementById("input-text").value = "";
+  document.getElementById("hanzi-tiles").innerHTML = "";
+  document.getElementById("out-hanviet").innerText = "...";
+  document.getElementById("out-pali").innerText = "...";
+  document.getElementById("out-vi").innerText = "...";
+  document.getElementById("out-en").innerText = "...";
+}
+
+function renderHanziTiles(text) {
+  const grid = document.getElementById("hanzi-tiles");
+  grid.innerHTML = "";
+  Array.from(text).filter(ch => /[\u4e00-\u9fff]/.test(ch)).forEach(ch => {
+    const span = document.createElement("span");
+    span.className = "char-tile";
+    span.innerText = ch;
+    span.onclick = () => selectCharForPractice(ch);
+    grid.appendChild(span);
+  });
+}
+
+/* 6. DỊCH THUẬT ĐA NGỮ & CHIA ĐOẠN TỰ ĐỘNG */
+function splitIntoChunks(text, maxLen = 600) {
+  const sentences = text.split(/(?<=[。！？.!?\n])/);
+  const chunks = [];
+  let current = "";
+  for (const s of sentences) {
+    if ((current + s).length > maxLen && current.length > 0) {
+      chunks.push(current.trim());
+      current = s;
+    } else { current += s; }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
+}
+
+async function processTranslation() {
+  const rawText = document.getElementById("input-text").value.trim();
+  const dir = document.getElementById("direction-select").value;
+  const apiKey = document.getElementById("gemini-api-key").value.trim();
+  const statusEl = document.getElementById("status-bar");
+  if (!rawText) { alert("Vui lòng nhập nội dung cần tra cứu."); return; }
+
+  for (const k in SUTRA_LIBRARY) {
+    if (SUTRA_LIBRARY[k].han === rawText) { loadSutra(k); return; }
+  }
+
+  if (apiKey) {
+    const chunks = splitIntoChunks(rawText, 700);
+    let totalHan = [], totalHv = [], totalPali = [], totalVi = [], totalEn = [];
+    for (let i = 0; i < chunks.length; i++) {
+      statusEl.innerText = `Trạng thái: Đang dịch đoạn ${i + 1}/${chunks.length} bằng AI...`;
+      try {
+        const res = await callGeminiBuddhistAI(chunks[i], dir, apiKey);
+        totalHan.push(res.han || chunks[i]);
+        totalHv.push(res.hanviet || "");
+        totalPali.push(res.pali || "");
+        totalVi.push(res.vi || "");
+        totalEn.push(res.en || "");
+      } catch (err) {
+        statusEl.innerText = "Lỗi AI (" + err.message + "). Chuyển sang chế độ Offline...";
+        runOfflineTranslation(rawText, dir);
+        return;
+      }
+    }
+    currentHanText = totalHan.join(" ");
+    renderHanziTiles(currentHanText);
+    document.getElementById("out-hanviet").innerText = totalHv.join("\n\n");
+    document.getElementById("out-pali").innerText = totalPali.join(" • ");
+    document.getElementById("out-vi").innerText = totalVi.join("\n\n");
+    document.getElementById("out-en").innerText = totalEn.join("\n\n");
+    statusEl.innerText = `Trạng thái: Hoàn tất dịch AI (${chunks.length} đoạn)!`;
+  } else { runOfflineTranslation(rawText, dir); }
+}
+
+function runOfflineTranslation(text, dir) {
+  const statusEl = document.getElementById("status-bar");
+  if (dir === "han-all") {
+    currentHanText = text;
+    renderHanziTiles(text);
+    const hvArr = [], paliArr = [], viArr = [], enArr = [];
+    for (const ch of text) {
+      if (CORE_DICT[ch]) {
+        hvArr.push(CORE_DICT[ch].hv);
+        paliArr.push(CORE_DICT[ch].pali);
+        viArr.push(`${ch} (${CORE_DICT[ch].hv}): ${CORE_DICT[ch].vi}`);
+        enArr.push(CORE_DICT[ch].en);
+      } else if (/[\u4e00-\u9fff]/.test(ch)) { hvArr.push(`[${ch}]`); }
+      else { hvArr.push(ch); }
+    }
+    document.getElementById("out-hanviet").innerText = hvArr.join(" ");
+    document.getElementById("out-pali").innerText = [...new Set(paliArr)].join(" • ") || "Nhập API Key để tra Pāli đầy đủ";
+    document.getElementById("out-vi").innerText = viArr.length ? viArr.join(" | ") : "Chưa có trong từ điển Offline. Hãy dán Gemini API Key để dịch toàn văn.";
+    document.getElementById("out-en").innerText = [...new Set(enArr)].join(", ") || "Offline mode.";
+  } else {
+    const lower = text.toLowerCase();
+    const matches = [];
+    for (const ch in CORE_DICT) {
+      const it = CORE_DICT[ch];
+      if (lower.includes(it.hv.toLowerCase()) || lower.includes(it.pali.toLowerCase()) || it.vi.toLowerCase().includes(lower) || it.en.toLowerCase().includes(lower)) {
+        matches.push({ ch, ...it });
+      }
+    }
+    if (matches.length > 0) {
+      currentHanText = matches.map(m => m.ch).join("");
+      renderHanziTiles(currentHanText);
+      document.getElementById("out-hanviet").innerText = matches.map(m => `${m.ch} (${m.hv})`).join(" • ");
+      document.getElementById("out-pali").innerText = matches.map(m => m.pali).join(" • ");
+      document.getElementById("out-vi").innerText = matches.map(m => `${m.ch}: ${m.vi}`).join(" | ");
+      document.getElementById("out-en").innerText = matches.map(m => `${m.ch}: ${m.en}`).join(" | ");
+    } else {
+      currentHanText = "";
+      document.getElementById("hanzi-tiles").innerHTML = "";
+      document.getElementById("out-hanviet").innerText = "Không tìm thấy trong từ điển Offline.";
+      document.getElementById("out-pali").innerText = "Hãy dán Gemini API Key miễn phí ở trên để dịch mọi câu văn.";
+      document.getElementById("out-vi").innerText = text;
+      document.getElementById("out-en").innerText = "...";
+    }
+  }
+  statusEl.innerText = "Trạng thái: Đã tra cứu bằng Từ điển Offline.";
+}
+  async function callGeminiBuddhistAI(chunkText, direction, apiKey) {
+  const prompt = `Bạn là học giả Hán cổ Phật học và Pāli. Dịch đoạn sau theo chiều "${direction}". Trả về DUY NHẤT JSON hợp lệ (không markdown) với 5 trường: {"han":"Hán Phồn Thể","hanviet":"Hán Việt","pali":"Tiếng Pāli","vi":"Nghĩa Phật học tiếng Việt","en":"Nghĩa tiếng Anh"}. Văn bản:\n${chunkText}`;
+  const url = `https://googleapis.com{encodeURIComponent(apiKey)}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2 } })
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  let raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+  return JSON.parse(raw.replace(/```json/gi, "").replace(/```/g, "").trim());
+}
+
+/* 7. QUÉT ẢNH TRANG SÁCH (OCR) */
+function handleOcrImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const apiKey = document.getElementById("gemini-api-key").value.trim();
+  if (!apiKey) { alert("Cần có Gemini API Key miễn phí để quét ảnh."); event.target.value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+  const base64Data = e.target.result.split(",")[1];
+    const statusEl = document.getElementById("status-bar");
+    statusEl.innerText = "Trạng thái: Đang nhận diện chữ Hán từ ảnh...";
+    try {
+      const apiEndpoint = "https://googleapis.com" + encodeURIComponent(apiKey);
+      const res = await fetch(apiEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "Trích xuất toàn bộ chữ Hán cổ Phồn thể trong ảnh, chỉ trả về văn bản chữ Hán." }, { inlineData: { mimeType: file.type || "image/jpeg", data: base64Data } }] }] })
+      });
+      if (!res.ok) throw new Error("API " + res.status);
+      const data = await res.json();
+      const txt = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+      if (txt) {
+        document.getElementById("direction-select").value = "han-all";
+        document.getElementById("input-text").value = txt;
+        processTranslation();
+      } else { statusEl.innerText = "Không nhận diện được chữ Hán trong ảnh."; }
+    } catch (err) { statusEl.innerText = "Lỗi quét ảnh: " + err.message; }
+  };
+  reader.readAsDataURL(file);
+}
+
+/* 8. LUYỆN VIẾT THƯ PHÁP & IN A4 */
+let canvas, ctx, isDrawing = false, currentPracticeChar = "道";
+
+function initCalligraphyCanvas() {
+  canvas = document.getElementById("writing-canvas");
+  ctx = canvas.getContext("2d");
+  drawGridAndGhostChar();
+  const getPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: cx - rect.left, y: cy - rect.top };
+  };
+  const startDraw = (e) => {
+    isDrawing = true;
+    const pos = getPos(e);
+    ctx.beginPath(); ctx.moveTo(pos.x, pos.y);
+    ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (e.cancelable) e.preventDefault();
+  };
+  const moveDraw = (e) => {
+    if (!isDrawing) return;
+    const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke();
+    if (e.cancelable) e.preventDefault();
+  };
+  const endDraw = () => { isDrawing = false; };
+  canvas.addEventListener("mousedown", startDraw);
+  canvas.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  canvas.addEventListener("touchstart", startDraw, { passive: false });
+  canvas.addEventListener("touchmove", moveDraw, { passive: false });
+  canvas.addEventListener("touchend", endDraw);
+}
+
+function drawGridAndGhostChar() {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.save();
+  ctx.strokeStyle = "#fca5a5"; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
+  ctx.moveTo(0, 0); ctx.lineTo(w, h); ctx.moveTo(w, 0); ctx.lineTo(0, h);
+  ctx.stroke(); ctx.restore();
+  if (currentPracticeChar) {
+    ctx.save();
+    ctx.fillStyle = "#e7e5e4";
+    ctx.font = 'bold 185px "Noto Serif CJK TC", "PMingLiU", "SimSun", serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(currentPracticeChar, w/2, h/2 + 10);
+    ctx.restore();
+  }
+}
+
+function clearCanvas() { drawGridAndGhostChar(); }
+function selectCharForPractice(ch) {
+  if (!ch) return;
+  currentPracticeChar = ch.trim().charAt(0);
+  document.getElementById("practice-char-input").value = currentPracticeChar;
+  drawGridAndGhostChar();
+  document.getElementById("writing-canvas").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function updatePracticeChar(val) {
+  if (val && val.trim()) { currentPracticeChar = val.trim().charAt(0); drawGridAndGhostChar(); }
+}
+function printA4Sheet() {
+  const ch = currentPracticeChar || "道";
+  document.getElementById("print-char-label").innerText = ch;
+  const container = document.getElementById("a4-cells-container");
+  container.innerHTML = "";
+  for (let i = 0; i < 130; i++) {
+    const cell = document.createElement("div");
+    cell.className = "a4-cell";
+    cell.innerText = i < 25 ? ch : "";
+    container.appendChild(cell);
+  }
+  window.print();
+}
+</script>
+</body>
+</html>

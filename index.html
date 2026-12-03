@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#7c2d12">
 <title>Hán Cổ &amp; Pāli Điển Tịch - Phật Học Đa Ngôn Ngữ</title>
  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+ <script src="https://cdn.jsdelivr.net"/npm/tesseract.js@5/dist/tesseract.min.js></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -302,10 +303,13 @@
         <button class="btn btn-success" onclick="saveApiKey()">💾 Lưu Mã Key</button>
         <button class="btn btn-danger" onclick="clearApiKey()">🗑 Xóa Key</button>
       </div>
-      <div style="margin-top:8px;">
-       <label style="font-size:13px; font-weight:bold; color:#166534;">📷 Chụp hoặc tải ảnh trang sách Hán cổ (cần có API Key):</label>
-        <input type="file" id="ocr-image-input" accept="image/*" onchange="handleOcrImage(event)" style="font-size:13px; margin-top:4px;">
-      </div>
+     <div style="margin-top:10px; background:#fff; padding:10px; border-radius:8px; border:1px dashed #d97706;">
+      <label style="font-size:13px; font-weight:bold; color:#78350f; display:block; margin-bottom:6px;">
+        📷 Chụp ảnh trang sách chữ Hán cổ hoặc chọn ảnh có sẵn (Tự động quét miễn phí, không cần mã khóa):
+      </label>
+      <input type="file" id="ocr-image-input" accept="image/*" capture="environment" onchange="scanBookImageFree(event)" style="font-size:13px; max-width:100%;">
+      <div id="ocr-progress-status" style="font-size:13px; color:#b45309; font-weight:bold; margin-top:6px;"></div>
+    </div>
     </div>
 
     <label for="direction-select" style="font-weight:bold; font-size:14px;">Chọn chiều dịch thuật:</label>
@@ -990,6 +994,47 @@ function printA4Sheet() {
   }
   window.print();
 }
+ async function scanBookImageFree(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("ocr-progress-status");
+      const inputBox = document.getElementById("input-text");
+
+      if (typeof Tesseract === "undefined") {
+        alert("Thư viện quét ảnh đang tải, bạn vui lòng đợi vài giây rồi chọn lại ảnh nhé!");
+        return;
+      }
+
+      if (statusEl) statusEl.innerText = "⏳ Đang khởi động bộ nhận diện chữ Hán cổ, vui lòng đợi một chút...";
+
+      try {
+        const result = await Tesseract.recognize(file, "chi_tra", {
+          logger: function(m) {
+            if (statusEl && m.status === "recognizing text") {
+              const pct = Math.round(m.progress * 100);
+              statusEl.innerText = "🔍 Đang đọc chữ trên trang sách: " + pct + "%...";
+            } else if (statusEl && m.status === "loading language traineddata") {
+              statusEl.innerText = "📥 Đang tải dữ liệu chữ Hán cổ (chỉ tải 1 lần đầu)...";
+            }
+          }
+        });
+
+        const extractedText = result.data.text.replace(/\s+/g, " ").trim();
+        if (extractedText) {
+          if (inputBox) {
+            inputBox.value = extractedText;
+          }
+          if (statusEl) statusEl.innerText = "✅ Đã quét xong trang sách! Đang tự động dịch và phân tích...";
+          if (typeof processTranslation === "function") {
+            processTranslation();
+          }
+        } else {
+          if (statusEl) statusEl.innerText = "⚠️ Không tìm thấy chữ rõ nét trong ảnh. Bạn hãy thử chụp lại nơi đủ ánh sáng và rõ chữ hơn nhé.";
+        }
+      } catch (err) {
+        if (statusEl) statusEl.innerText = "❌ Lỗi khi đọc ảnh: " + err.message;
+      }
+    }
 </script>
 </body>
 </html>

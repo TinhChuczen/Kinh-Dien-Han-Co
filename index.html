@@ -93,7 +93,7 @@
   .btn-success { background: #15803d; color: #ffffff; border-color: #166534; }
   .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
   .btn-light { background: #ffffff; color: #451a03; border-color: #d6d3d1; }
-  /* Từ vựng mẫu */
+ /* Từ vựng mẫu */
   .vocab-display {
     display: flex;
     flex-wrap: wrap;
@@ -212,7 +212,7 @@
       top: 0;
       width: 100%;
       background: #fff;
-      padding: 10mm;
+     padding: 10mm;
     }
     .a4-header { text-align: center; margin-bottom: 10px; border-bottom: 2px solid #000; padding-bottom: 6px; }
     .a4-grid { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -302,7 +302,7 @@
         <button class="btn btn-danger" onclick="clearApiKey()">🗑 Xóa Key</button>
       </div>
       <div style="margin-top:8px;">
-        <label style="font-size:13px; font-weight:bold; color:#166534;">📷 Chụp hoặc tải ảnh trang sách Hán cổ (cần có API Key):</label>
+       <label style="font-size:13px; font-weight:bold; color:#166534;">📷 Chụp hoặc tải ảnh trang sách Hán cổ (cần có API Key):</label>
         <input type="file" id="ocr-image-input" accept="image/*" onchange="handleOcrImage(event)" style="font-size:13px; margin-top:4px;">
       </div>
     </div>
@@ -339,7 +339,7 @@
     <div id="status-bar" style="margin:8px 0; font-size:13px; font-weight:bold; color:#b45309;">Trạng thái: Sẵn sàng (Chế độ Offline + Bộ chia đoạn tự động)</div>
 
     <!-- Kết quả -->
-    <div id="translation-output">
+   <div id="translation-output">
       <div class="result-block">
         <div class="result-title">🀄 Văn Bản Hán Cổ (Phồn Thể) — Bấm vào từng chữ để tập viết ở Mục 2:</div>
         <div style="margin-bottom:6px;">
@@ -460,7 +460,31 @@ const SUTRA_LIBRARY = {
     hv: "Quan Tự Tại Bồ Tát, hành thâm Bát Nhã Ba La Mật Đa thời, chiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách. Xá Lợi Tử, sắc bất dị không, không bất dị sắc, sắc tức thị không, không tức thị sắc, thọ tưởng hành thức, diệc phục như thị.",
     pali: "Avalokiteśvara Bodhisattva • Paññāpāramitā • Rūpaṃ suññatā, suññatā eva rūpaṃ",
     vi: "Bồ Tát Quán Tự Tại khi thực hành sâu xa trí tuệ Bát Nhã Ba La Mật Đa, soi thấy năm uẩn đều có tự tính không, liền vượt qua hết thảy khổ đau ách nạn. Này Xá Lợi Tử, sắc chẳng khác không, không chẳng khác sắc; sắc chính là không, không chính là sắc; thọ, tưởng, hành, thức cũng đều như thế.",
-    han: "若有無量百千萬億眾生受諸苦惱，聞是觀世音菩薩，一心稱名，觀世音菩薩即時觀其音聲，皆得解脫。",
+   en: "When Bodhisattva Avalokiteshvara practiced the profound Perfection of Wisdom, he saw that the five aggregates are all empty, transcending all suffering. Shariputra, form is not different from emptiness, emptiness is not different from form; form is emptiness, emptiness is form; feeling, perception, mental formations, and consciousness are also like this."
+  },
+  adida: {
+    han: "爾時佛告長老舍利弗：從是西方，過十萬億佛土，有世界名曰極樂，其土有佛，號阿彌陀，今現在說法。",
+    hv: "Nhĩ thời Phật cáo Trưởng lão Xá Lợi Phất: Tùng thị Tây phương, quá thập vạn ức Phật độ, hữu thế giới danh viết Cực Lạc, kỳ độ hữu Phật, hiệu A Di Đà, kim hiện tại thuyết pháp.",
+    pali: "Sukhāvatī Lokadhātu • Amitābha Tathāgata • Dhammadesanā",
+    vi: "Bấy giờ Đức Phật bảo Trưởng lão Xá Lợi Phất rằng: Từ cõi này đi về hướng Tây, trải qua mười vạn ức cõi Phật, có thế giới tên là Cực Lạc. Trong cõi đó có Đức Phật hiệu là A Di Đà, hiện nay đang thuyết pháp.",
+    en: "At that time, the Buddha addressed Elder Shariputra: Passing from here westward beyond a hundred thousand million Buddha-lands, there is a world called Sukhavati (Ultimate Bliss). In that land is a Buddha named Amitabha, who is currently expounding the Dharma."
+  },
+  daibi: {
+    han: "南無喝囉怛那哆囉夜耶，南無阿唎耶，婆盧羯帝爍鉢囉耶，菩提薩埵婆耶，摩訶薩埵婆耶，摩訶迦盧尼迦耶。",
+    hv: "Nam mô hắc ra đát na đa ra dạ da. Nam mô a rị da, bà lô yết đế thước bát ra da, Bồ Đề Tát Đỏa bà da, Ma Ha Tát Đỏa bà da, Ma Ha Ca Lô Ni Ca da.",
+    pali: "Namo Ratnatrayāya • Namo Āryāvalokiteśvarāya Bodhisattvāya Mahāsattvāya Mahākāruṇikāya",
+    vi: "Kính lễ Tam Bảo (Phật, Pháp, Tăng). Kính lễ Bậc Thánh Quán Tự Tại Bồ Tát Ma Ha Tát, Đấng Đại Bi thương xót cứu độ tất cả chúng sinh.",
+    en: "Homage to the Triple Gem. Homage to the Noble Avalokiteshvara, the Bodhisattva, the Great Being, the Great Compassionate One."
+  },
+  kimcang: {
+    han: "一切有為法，如夢幻泡影，如露亦如電，應作如是觀。",
+    hv: "Nhất thiết hữu vi pháp, như mộng huyễn bào ảnh, như lộ diệc như điện, ưng tác như thị quán.",
+    pali: "Sabbe saṅkhārā aniccā • Supina • Māyā • Vijju",
+    vi: "Tất cả các pháp hữu vi (do nhân duyên tạo tác) đều như giấc mộng, như huyễn thuật, như bọt nước, như bóng hình, như sương mai và cũng như tia chớp; hãy nên quán chiếu như vậy.",
+    en: "All conditioned phenomena are like a dream, an illusion, a bubble, a shadow; like dew or a flash of lightning; thus we shall perceive them."
+  },
+  phaphoa: {
+   han: "若有無量百千萬億眾生受諸苦惱，聞是觀世音菩薩，一心稱名，觀世音菩薩即時觀其音聲，皆得解脫。",
     hv: "Nhược hữu vô lượng bách thiên vạn ức chúng sinh thọ chư khổ não, văn thị Quán Thế Âm Bồ Tát, nhất tâm xưng danh, Quán Thế Âm Bồ Tát tức thời quán kỳ âm thanh, giai đắc giải thoát.",
     pali: "Avalokiteśvara • Dukkhanirodha • Vimutti",
     vi: "Nếu có vô lượng trăm nghìn vạn ức chúng sinh chịu các nỗi khổ não, nghe danh hiệu Bồ Tát Quán Thế Âm này mà nhất tâm xưng niệm, thì Bồ Tát Quán Thế Âm tức thời lắng nghe âm thanh ấy, khiến tất cả đều được giải thoát.",
@@ -484,8 +508,8 @@ const SUTRA_LIBRARY = {
     han: "妙湛總持不動尊，首楞嚴王世希有，銷我億劫顛倒想，不歷僧祇獲法身。",
     hv: "Diệu trạm tổng trì bất động tôn, Thủ Lăng Nghiêm Vương thế hy hữu, tiêu ngã ức kiếp điên đảo tưởng, bất lịch tăng kỳ hoạch Pháp thân.",
     pali: "Śūraṅgama Samādhi • Dharmakāya • Citta-samādhi",
-    vi: "Đấng Bất Động Tôn nhiệm mầu tĩnh lặng nắm giữ tất cả pháp, Vua của định Thủ Lăng Nghiêm trên đời hiếm có, xin tiêu trừ vọng tưởng điên đảo nhiều ức kiếp của con, chẳng phải trải qua vô số kiếp mà chứng được Pháp thân thanh tịnh.",
-    en: "O Wonderfully Profound and Unmoving Honored One, King of the Shurangama Samadhi rare in the world, dissolve my inverted thoughts accumulated over billions of eons, so I may attain the Dharmakaya without passing through countless kalpas."
+   vi: "Đấng Bất Động Tôn nhiệm mầu tĩnh lặng nắm giữ tất cả pháp, Vua của định Thủ Lăng Nghiêm trên đời hiếm có, xin tiêu trừ vọng tưởng điên đảo nhiều ức kiếp của con, chẳng phải trải qua vô số kiếp mà chứng được Pháp thân thanh tịnh.",
+   en: "O Wonderfully Profound and Unmoving Honored One, King of the Shurangama Samadhi rare in the world, dissolve my inverted thoughts accumulated over billions of eons, so I may attain the Dharmakaya without passing through countless kalpas."
   },
   samhoi: {
     han: "往昔所造諸惡業，皆由無始貪瞋癡，從身語意之所生，一切我今皆懺悔。",
@@ -520,7 +544,7 @@ const CORE_DICT = {
   "空": { hv: "Không", pali: "Suññatā", vi: "tánh không", en: "empty" },
   "度": { hv: "Độ", pali: "Tarati", vi: "vượt qua, cứu độ", en: "transcend" },
   "一": { hv: "Nhất", pali: "Eka", vi: "một, đồng nhất", en: "one" },
-  "切": { hv: "Thiết", pali: "Sabba", vi: "hết thảy", en: "all" },
+ "切": { hv: "Thiết", pali: "Sabba", vi: "hết thảy", en: "all" },
   "苦": { hv: "Khổ", pali: "Dukkha", vi: "khổ đau, bất toại nguyện", en: "suffering" },
   "厄": { hv: "Ách", pali: "Upaddava", vi: "tai ách, chướng ngại", en: "distress" },
   "佛": { hv: "Phật", pali: "Buddha", vi: "Đấng Giác Ngộ", en: "Buddha" },
@@ -556,7 +580,7 @@ const CORE_DICT = {
   "彌": { hv: "Di", pali: "Amita", vi: "vô lượng", en: "immeasurable" },
   "陀": { hv: "Đà", pali: "Ābha", vi: "ánh sáng, thọ mạng", en: "light/life" }
 };
-  let currentHanText = "觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。";
+ let currentHanText = "觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。";
 
 /* 3. KHỞI TẠO & CÀI ĐẶT PWA / API KEY */
 let deferredPrompt;
@@ -629,7 +653,7 @@ function loadSutra(key) {
   if (!s) return;
   document.getElementById("direction-select").value = "han-all";
   document.getElementById("input-text").value = s.han;
-  currentHanText = s.han;
+currentHanText = s.han;
   renderHanziTiles(s.han);
   document.getElementById("out-hanviet").innerText = s.hv;
   document.getElementById("out-pali").innerText = s.pali;
@@ -705,7 +729,7 @@ async function processTranslation() {
     }
     currentHanText = totalHan.join(" ");
     renderHanziTiles(currentHanText);
-    document.getElementById("out-hanviet").innerText = totalHv.join("\n\n");
+  document.getElementById("out-hanviet").innerText = totalHv.join("\n\n");
     document.getElementById("out-pali").innerText = totalPali.join(" • ");
     document.getElementById("out-vi").innerText = totalVi.join("\n\n");
     document.getElementById("out-en").innerText = totalEn.join("\n\n");
@@ -759,7 +783,7 @@ function runOfflineTranslation(text, dir) {
   }
   statusEl.innerText = "Trạng thái: Đã tra cứu bằng Từ điển Offline.";
 }
-  async function callGeminiBuddhistAI(chunkText, direction, apiKey) {
+ async function callGeminiBuddhistAI(chunkText, direction, apiKey) {
   const prompt = `Bạn là học giả Hán cổ Phật học và Pāli. Dịch đoạn sau theo chiều "${direction}". Trả về DUY NHẤT JSON hợp lệ (không markdown) với 5 trường: {"han":"Hán Phồn Thể","hanviet":"Hán Việt","pali":"Tiếng Pāli","vi":"Nghĩa Phật học tiếng Việt","en":"Nghĩa tiếng Anh"}. Văn bản:\n${chunkText}`;
   const url = `https://googleapis.com{encodeURIComponent(apiKey)}`;
   const res = await fetch(url, {
@@ -781,7 +805,7 @@ function handleOcrImage(event) {
   if (!apiKey) { alert("Cần có Gemini API Key miễn phí để quét ảnh."); event.target.value = ""; return; }
   const reader = new FileReader();
   reader.onload = async function(e) {
-  const base64Data = e.target.result.split(",")[1];
+   const base64Data = e.target.result.split(",")[1];
     const statusEl = document.getElementById("status-bar");
     statusEl.innerText = "Trạng thái: Đang nhận diện chữ Hán từ ảnh...";
     try {
@@ -847,7 +871,7 @@ function drawGridAndGhostChar() {
   ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
   ctx.moveTo(0, 0); ctx.lineTo(w, h); ctx.moveTo(w, 0); ctx.lineTo(0, h);
   ctx.stroke(); ctx.restore();
-  if (currentPracticeChar) {
+ if (currentPracticeChar) {
     ctx.save();
     ctx.fillStyle = "#e7e5e4";
     ctx.font = 'bold 185px "Noto Serif CJK TC", "PMingLiU", "SimSun", serif';

@@ -14,123 +14,105 @@
     document.head.appendChild(s);
   }
 
-  function khoiTao() {
-    if (document.getElementById("khung-chup-kinh")) { return; }
+ function khoiTao() {
+    if (document.getElementById("nut-chup-canh-noi")) { return; }
 
-    var hop = document.createElement("div");
-    hop.id = "khung-chup-kinh";
-    hop.style.cssText =
-      "max-width:960px;margin:12px auto;background:#fffaf0;" +
-      "border:1px solid #d9b86c;border-radius:12px;padding:12px;" +
-      "font-family:sans-serif;color:#2c2214;";
+    var inputCam = document.createElement("input");
+    inputCam.type = "file";
+    inputCam.accept = "image/*";
+    inputCam.setAttribute("capture", "environment");
+    inputCam.style.display = "none";
 
-    var tieuDe = document.createElement("div");
-    tieuDe.textContent = "Chụp trang kinh lấy chữ rồi dịch";
-    tieuDe.style.cssText = "font-weight:700;font-size:16px;margin-bottom:8px;";
+    var inputTep = document.createElement("input");
+    inputTep.type = "file";
+    inputTep.accept = "image/*";
+    inputTep.style.display = "none";
 
-    var hang = document.createElement("div");
-    hang.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;";
-
-    var selChu = document.createElement("select");
-    selChu.style.cssText =
-      "font-size:15px;padding:7px 8px;border:1px solid #cbb279;" +
-      "border-radius:8px;background:#fff;";
-    var loaiChu = [
-      ["Chữ Hán phồn thể + Việt", "chi_tra+vie"],
-      ["Chữ Hán giản thể + Việt", "chi_sim+vie"],
-      ["Chỉ tiếng Việt", "vie"],
-      ["Pāli / Anh (chữ Latinh)", "eng"]
-    ];
-    var i, opt;
-    for (i = 0; i < loaiChu.length; i++) {
-      opt = document.createElement("option");
-      opt.value = loaiChu[i][1];
-      opt.textContent = loaiChu[i][0];
-      selChu.appendChild(opt);
-    }
-
-    var chonAnh = document.createElement("input");
-    chonAnh.type = "file";
-    chonAnh.accept = "image/*";
-    chonAnh.setAttribute("capture", "environment");
-
-    var trangThai = document.createElement("div");
-    trangThai.style.cssText = "font-size:14px;color:#6e4b1f;margin-bottom:8px;";
-    trangThai.textContent = "Chụp sát 1–2 dòng chữ rõ, đủ sáng để máy cũ đỡ đơ.";
-
-    var oChu = document.createElement("textarea");
-    oChu.rows = 3;
-    oChu.placeholder = "Chữ đọc từ ảnh sẽ hiện ở đây để bạn sửa lại nếu sai...";
-    oChu.style.cssText =
-      "width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;" +
-      "border:1px solid #cbb279;border-radius:8px;background:#fff;margin-bottom:8px;";
-
-    var nutDay = document.createElement("button");
-    nutDay.type = "button";
-    nutDay.textContent = "Đưa xuống khung dịch";
-    nutDay.style.cssText =
-      "font-size:15px;font-weight:700;padding:8px 14px;border:0;" +
+    var nutCam = document.createElement("button");
+    nutCam.id = "nut-chup-canh-noi";
+    nutCam.type = "button";
+    nutCam.textContent = "Chụp ảnh";
+    nutCam.style.cssText =
+      "font-size:15px;font-weight:700;padding:8px 10px;border:0;" +
       "border-radius:8px;background:#c97a2b;color:#fff;cursor:pointer;";
 
-    chonAnh.onchange = function () {
-      var file = chonAnh.files && chonAnh.files[0];
+    var nutTep = document.createElement("button");
+    nutTep.type = "button";
+    nutTep.textContent = "Chọn ảnh";
+    nutTep.style.cssText =
+      "font-size:14px;padding:8px 10px;border:1px solid #cbb279;" +
+      "border-radius:8px;background:#f7e7c4;color:#4a3518;cursor:pointer;";
+
+    var trangThai = document.createElement("div");
+    trangThai.style.cssText = "width:100%;font-size:13px;color:#6e4b1f;";
+
+    function timONhapDich() {
+      var el = document.activeElement;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+        return el;
+      }
+      return document.querySelector("input[type='text'], input:not([type]), textarea");
+    }
+
+    function docAnh(file) {
       if (!file) { return; }
       trangThai.textContent = "Đang tải bộ đọc chữ (lần đầu hơi chậm)...";
       napTesseract(function () {
         trangThai.textContent = "Đang đọc chữ trong ảnh...";
-        window.Tesseract.recognize(file, selChu.value).then(function (res) {
+        window.Tesseract.recognize(file, "chi_tra+vie").then(function (res) {
           var text = (res && res.data && res.data.text) ? res.data.text : "";
-          text = text.replace(/^\s+|\s+$/g, "");
-          oChu.value = text;
-          trangThai.textContent = text
-            ? "Đã lấy chữ. Sửa nhanh nếu sai rồi bấm Đưa xuống khung dịch."
-            : "Không thấy chữ rõ. Chụp gần hơn và đủ sáng.";
+          text = text.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+          if (!text) {
+            trangThai.textContent = "Chưa thấy chữ rõ. Chụp sát 1–2 dòng đủ sáng.";
+            return;
+          }
+          var o = timONhapDich();
+          if (o) {
+            o.value = text;
+            o.focus();
+            try {
+              o.dispatchEvent(new Event("input", { bubbles: true }));
+              o.dispatchEvent(new Event("change", { bubbles: true }));
+            } catch (e) {}
+          }
+          trangThai.textContent = "Đã đưa chữ vào ô: " + text;
         }).catch(function () {
-          trangThai.textContent = "Đọc ảnh không thành công. Thử ảnh nhỏ hoặc rõ hơn.";
+          trangThai.textContent = "Không đọc được ảnh này. Thử ảnh nhỏ, rõ hơn.";
         });
       }, function (msg) {
         trangThai.textContent = msg;
       });
-    };
+    }
 
-    nutDay.onclick = function () {
-      var sach = (oChu.value || "").replace(/^\s+|\s+$/g, "");
-      if (!sach) {
-        trangThai.textContent = "Chưa có chữ để đưa xuống.";
-        return;
-      }
-      var oDich = document.getElementById("o-dich-9-ngu");
-      if (!oDich) {
-        trangThai.textContent = "Chưa thấy khung Dịch 9 ngữ trên trang.";
-        return;
-      }
-      oDich.value = sach;
-      var khung = document.getElementById("khung-dich-9-ngu");
-      var dsNut = khung ? khung.querySelectorAll("button") : [];
-      var k;
-      for (k = 0; k < dsNut.length; k++) {
-        if ((dsNut[k].textContent || "").indexOf("Dịch") !== -1) {
-          dsNut[k].click();
+    nutCam.onclick = function () { inputCam.value = ""; inputCam.click(); };
+    nutTep.onclick = function () { inputTep.value = ""; inputTep.click(); };
+    inputCam.onchange = function () { docAnh(inputCam.files && inputCam.files[0]); };
+   inputTep.onchange = function () { docAnh(inputTep.files && inputTep.files[0]); };
+
+    function ganCanhNoi(lan) {
+      var dsNut = document.querySelectorAll("button");
+      var i, nutNoi = null;
+      for (i = 0; i < dsNut.length; i++) {
+        if (dsNut[i].offsetParent !== null &&
+            (dsNut[i].textContent || "").indexOf("Nói") !== -1) {
+          nutNoi = dsNut[i];
           break;
         }
       }
-      if (khung && khung.scrollIntoView) { khung.scrollIntoView(); }
-    };
-
-    hang.appendChild(selChu);
-    hang.appendChild(chonAnh);
-    hop.appendChild(tieuDe);
-    hop.appendChild(hang);
-    hop.appendChild(trangThai);
-    hop.appendChild(oChu);
-    hop.appendChild(nutDay);
-
-    var khungDich = document.getElementById("khung-dich-9-ngu");
-    if (khungDich && khungDich.parentElement) {
-      khungDich.parentElement.insertBefore(hop, khungDich);
-    } else {
-      document.body.appendChild(hop);
+      if (nutNoi && nutNoi.parentElement) {
+        var thanh = nutNoi.parentElement;
+        thanh.appendChild(nutCam);
+        thanh.appendChild(nutTep);
+        thanh.appendChild(inputCam);
+        thanh.appendChild(inputTep);
+        thanh.appendChild(trangThai);
+        return;
+      }
+      if (lan < 12) {
+        setTimeout(function () { ganCanhNoi(lan + 1); }, 250);
+      }
     }
+    ganCanhNoi(0);
   }
 
   if (document.readyState === "loading") {
@@ -139,4 +121,3 @@
     khoiTao();
   }
 })();
-

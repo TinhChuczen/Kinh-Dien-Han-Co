@@ -1,1 +1,134 @@
+:root {
+  --vang-dam: #b87414;
+  --vang-ruc: #e5a93b;
+  --vang-nen: #f7e9c6;
+  --giay-kem: #fdf9ef;
+  --vien-vang: #dfc183;
+  --chu-nau: #3f280d;
+  --chu-phu: #6f4c1e;
+}
 
+.khung-app {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto 14px;
+  padding: 12px;
+  background-color: #f7e9c6;
+  background-image: linear-gradient(180deg, #f3d999 0%, #f7e9c6 100%);
+  border-radius: 16px;
+}
+
+.the-kinh {
+  padding: 16px;
+  background-color: #fdf9ef;
+  border: 1px solid #dfc183;
+  border-radius: 14px;
+}
+
+.nhan-nhap {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: #6f4c1e;
+}
+
+.hang-tra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.o-nhap-viet {
+  flex: 1 1 220px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cfa55b;
+  border-radius: 10px;
+  background-color: #fffdf8;
+  color: #3f280d;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+
+.nut-vang {
+  display: inline-block;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #f7dc96;
+  background-color: #d99526;
+  color: #fffdf7;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.goi-y-nhanh {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nut-goi-y {
+  padding: 7px 11px;
+  min-height: 36px;
+  border: 1px solid #dfc183;
+  border-radius: 999px;
+  background-color: #f6e7c1;
+  color: #3f280d;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ket-qua-han {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ead5a7;
+}
+
+.chu-han-lon {
+  font-size: 32px;
+  line-height: 1.4;
+  color: #3f280d;
+  word-break: break-word;
+}
+
+.dong-han-viet {
+  margin-top: 6px;
+  font-size: 19px;
+  color: #6f4c1e;
+}
+
+.dong-nghia {
+  margin-top: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: #3f280d;
+}
+
+.dong-pali {
+  margin-top: 6px;
+  font-style: italic;
+  font-size: 15px;
+  color: #5b4322;
+}
+
+@media (min-width: 768px) {
+  .khung-app {
+    padding: 18px;
+  }
+
+  .the-kinh {
+    padding: 22px;
+  }
+
+  .chu-han-lon {
+    font-size: 40px;
+  }
+}

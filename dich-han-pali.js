@@ -171,7 +171,7 @@ var khung = timKhungVang();
       }
     }
     if (!oNhap || !nutRa) { return; }
-
+nutRa.textContent = "Dịch";
     var hop = document.createElement("div");
     hop.id = "o-hien-han-pali";
     hop.style.cssText =

@@ -7,7 +7,10 @@ var TU_DIEN_DA_NGU = [
     anh: "Thus have I heard.",
     duc: "So habe ich gehört.",
     nhat: "如是我聞 (nyoze gamon)",
-    tuKhoa: ["nhu thi nga van", "toi nghe nhu vay", "thus have i heard", "so habe ich gehort", "nyoze gamon"]
+    mien: "ဤသို့ အကျွန်ုပ် ကြားနာခဲ့ရ၏။ (i-tho a-kyun-ok kya-na-khe-ya-i)",
+    thai: "ข้าพเจ้าได้สดับมาแล้วอย่างนี้ (khaphachao dai sadap ma laeo yang ni)",
+    anDo: "मैंने ऐसा सुना है। (maine aisa suna hai)",
+    tuKhoa: ["nhu thi nga van", "toi nghe nhu vay", "thus have i heard", "so habe ich gehort", "nyoze gamon", "evam me sutam", "maine aisa suna hai"]
   },
   {
     han: "佛",
@@ -17,7 +20,10 @@ var TU_DIEN_DA_NGU = [
     anh: "Buddha; awakened one",
     duc: "Buddha; Erwachter",
     nhat: "仏 (hotoke / butsu)",
-    tuKhoa: ["phat", "bac giac ngo", "awakened", "erwachter", "hotoke", "butsu"]
+    mien: "ဗုဒ္ဓ / ဘုရား (boukda / phaya)",
+    thai: "พระพุทธเจ้า (phra phutthachao)",
+    anDo: "बुद्ध (buddha)",
+    tuKhoa: ["phat", "bac giac ngo", "awakened", "erwachter", "hotoke", "butsu", "boukda", "phaya", "phra phutthachao"]
   },
   {
     han: "法",
@@ -27,7 +33,10 @@ var TU_DIEN_DA_NGU = [
     anh: "Dhamma; teaching; phenomenon",
     duc: "Dhamma; Lehre; Erscheinung",
     nhat: "法 (hō)",
-    tuKhoa: ["phap", "loi day", "chan ly", "teaching", "lehre", "ho"]
+    mien: "ဓမ္မ / တရား (dama / taya)",
+    thai: "ธรรม (tham)",
+    anDo: "धम्म / धर्म (dhamma / dharma)",
+    tuKhoa: ["phap", "loi day", "chan ly", "teaching", "lehre", "ho", "dama", "taya", "tham", "dharma"]
   },
   {
     han: "僧",
@@ -37,7 +46,10 @@ var TU_DIEN_DA_NGU = [
     anh: "Saṅgha; monastic community",
     duc: "Saṅgha; Ordensgemeinschaft",
     nhat: "僧 (sō)",
-    tuKhoa: ["tang", "doan the", "community", "ordensgemeinschaft", "so"]
+    mien: "သံဃာ (thanga)",
+    thai: "พระสงฆ์ (phra song)",
+    anDo: "संघ (sangha)",
+    tuKhoa: ["tang", "doan the", "community", "ordensgemeinschaft", "so", "thanga", "phra song", "sangha"]
   },
   {
     han: "心",
@@ -47,7 +59,10 @@ var TU_DIEN_DA_NGU = [
     anh: "mind; heart",
     duc: "Geist; Herz",
     nhat: "心 (kokoro / shin)",
-    tuKhoa: ["tam", "tam y", "mind", "heart", "geist", "herz", "kokoro", "shin"]
+    mien: "စိတ် (seik)",
+    thai: "จิต (chit)",
+    anDo: "चित्त / मन (citta / man)",
+    tuKhoa: ["tam", "tam y", "mind", "heart", "geist", "herz", "kokoro", "shin", "seik", "chit", "man"]
   },
   {
     han: "道",
@@ -57,7 +72,10 @@ var TU_DIEN_DA_NGU = [
     anh: "path; way",
     duc: "Pfad; Weg",
     nhat: "道 (michi / dō)",
-    tuKhoa: ["dao", "con duong", "path", "way", "pfad", "weg", "michi", "do"]
+    mien: "မဂ် / လမ်းစဉ် (met / lan-zin)",
+    thai: "มรรค (mak)",
+    anDo: "मार्ग (marga)",
+    tuKhoa: ["dao", "con duong", "path", "way", "pfad", "weg", "michi", "do", "met", "lan zin", "mak", "marga"]
   },
   {
     han: "般若",
@@ -67,7 +85,10 @@ var TU_DIEN_DA_NGU = [
     anh: "wisdom; insight",
     duc: "Weisheit; Einsicht",
     nhat: "般若 (hannya)",
-    tuKhoa: ["bat nha", "tri tue", "wisdom", "insight", "weisheit", "einsicht", "hannya"]
+    mien: "ပညာ (pyinnya)",
+    thai: "ปัญญา (panya)",
+    anDo: "प्रज्ञा (prajna)",
+    tuKhoa: ["bat nha", "tri tue", "wisdom", "insight", "weisheit", "einsicht", "hannya", "pyinnya", "panya", "prajna"]
   },
   {
     han: "菩薩",
@@ -77,7 +98,10 @@ var TU_DIEN_DA_NGU = [
     anh: "bodhisattva",
     duc: "Bodhisattva",
     nhat: "菩薩 (bosatsu)",
-    tuKhoa: ["bo tat", "bosatsu"]
+    mien: "ဘုရားလောင်း (phaya-laung)",
+    thai: "พระโพธิสัตว์ (phra phothisat)",
+    anDo: "बोधिसत्व (bodhisattva)",
+    tuKhoa: ["bo tat", "bosatsu", "phaya laung", "phra phothisat", "bodhisattva"]
   },
   {
     han: "五蘊",
@@ -87,7 +111,10 @@ var TU_DIEN_DA_NGU = [
     anh: "five aggregates",
     duc: "fünf Daseinsgruppen",
     nhat: "五蘊 (go-un)",
-    tuKhoa: ["ngu uan", "five aggregates", "funf daseinsgruppen", "daseinsgruppen", "go un", "goun"]
+    mien: "ခန္ဓာငါးပါး (khanda nga-ba)",
+    thai: "ขันธ์ ๕ (khan ha)",
+    anDo: "पंच स्कंध (panch skandh)",
+    tuKhoa: ["ngu uan", "five aggregates", "funf daseinsgruppen", "daseinsgruppen", "go un", "goun", "khanda nga ba", "khan ha", "panch skandh"]
   },
   {
     han: "無常",
@@ -97,7 +124,10 @@ var TU_DIEN_DA_NGU = [
     anh: "impermanence",
     duc: "Vergänglichkeit",
     nhat: "無常 (mujō)",
-    tuKhoa: ["vo thuong", "impermanence", "verganglichkeit", "mujo"]
+    mien: "အနိစ္စ (aneissa)",
+    thai: "อนิจจัง (anitchang)",
+    anDo: "अनित्य (anitya)",
+    tuKhoa: ["vo thuong", "impermanence", "verganglichkeit", "mujo", "aneissa", "anitchang", "anitya"]
   },
   {
     han: "無我",
@@ -107,7 +137,10 @@ var TU_DIEN_DA_NGU = [
     anh: "non-self",
     duc: "Nicht-Selbst",
     nhat: "無我 (muga)",
-    tuKhoa: ["vo nga", "non self", "nonself", "nicht selbst", "muga"]
+    mien: "အနတ္တ (anatta)",
+    thai: "อนัตตา (anatta)",
+    anDo: "अनात्म (anatma)",
+    tuKhoa: ["vo nga", "non self", "nonself", "nicht selbst", "muga", "anatta", "anatma"]
   },
   {
     han: "涅槃",
@@ -117,7 +150,10 @@ var TU_DIEN_DA_NGU = [
     anh: "nibbāna; nirvana",
     duc: "Nibbāna; Nirwana",
     nhat: "涅槃 (nehan)",
-    tuKhoa: ["niet ban", "nirvana", "nirwana", "nehan"]
+    mien: "နိဗ္ဗာန် (neikban)",
+    thai: "นิพพาน (nipphan)",
+    anDo: "निर्वाण (nirvana)",
+    tuKhoa: ["niet ban", "nirvana", "nirwana", "nehan", "neikban", "nipphan"]
   },
   {
     han: "慈悲",
@@ -127,7 +163,10 @@ var TU_DIEN_DA_NGU = [
     anh: "loving-kindness and compassion",
     duc: "Güte und Mitgefühl",
     nhat: "慈悲 (jihi)",
-    tuKhoa: ["tu bi", "compassion", "loving kindness", "gute", "mitgefuhl", "jihi"]
+    mien: "မေတ္တာ ကရုဏာ (myitta karuna)",
+    thai: "เมตตากรุณา (metta karuna)",
+    anDo: "मैत्री और करुणा (maitri aur karuna)",
+    tuKhoa: ["tu bi", "compassion", "loving kindness", "gute", "mitgefuhl", "jihi", "myitta karuna", "metta karuna", "maitri", "karuna"]
   },
   {
     han: "正念",
@@ -137,7 +176,10 @@ var TU_DIEN_DA_NGU = [
     anh: "right mindfulness",
     duc: "rechte Achtsamkeit",
     nhat: "正念 (shōnen)",
-    tuKhoa: ["chanh niem", "mindfulness", "achtsamkeit", "shonen"]
+    mien: "သမ္မာသတိ (thama-thati)",
+    thai: "สัมมาสติ (samma sati)",
+    anDo: "सम्यक स्मृति (samyak smriti)",
+    tuKhoa: ["chanh niem", "mindfulness", "achtsamkeit", "shonen", "thama thati", "samma sati", "sammasati", "samyak smriti", "smriti"]
   },
   {
     han: "解脫",
@@ -147,7 +189,10 @@ var TU_DIEN_DA_NGU = [
     anh: "liberation",
     duc: "Befreiung",
     nhat: "解脱 (gedatsu)",
-    tuKhoa: ["giai thoat", "liberation", "befreiung", "gedatsu"]
+    mien: "ဝိမုတ္တိ / လွတ်မြောက်ခြင်း (wimokti / lut-myauk-chin)",
+    thai: "วิมุตติ (wimutti)",
+    anDo: "मुक्ति / विमुक्ति (mukti / vimukti)",
+    tuKhoa: ["giai thoat", "liberation", "befreiung", "gedatsu", "wimokti", "lut myauk chin", "wimutti", "mukti", "vimukti"]
   }
 ];
 
@@ -161,7 +206,7 @@ function chuanHoaDaNgu(chuoi) {
   s = s.replace(/[ỳýỵỷỹ]/g, "y");
   s = s.replace(/[ä]/g, "a").replace(/[ö]/g, "o").replace(/[ü]/g, "u").replace(/ß/g, "ss");
   s = s.replace(/[ṃṁ]/g, "m").replace(/[ṅṇñ]/g, "n").replace(/[ṭ]/g, "t").replace(/[ḍđ]/g, "d");
-  s = s.replace(/[.,;:!?()\/\-。、；：「」『』]/g, " ");
+  s = s.replace(/[.,;:!?()\/\-。、；：「」『』။၊।]/g, " ");
   return s.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
 }
 
@@ -173,7 +218,18 @@ function datChuDaNgu(id, giaTri) {
 }
 
 function gomChuoiTim(muc) {
-  var danhSach = [muc.han, muc.hanViet, muc.viet, muc.pali, muc.anh, muc.duc, muc.nhat];
+  var danhSach = [
+    muc.han,
+    muc.hanViet,
+    muc.viet,
+    muc.pali,
+    muc.anh,
+    muc.duc,
+    muc.nhat,
+    muc.mien,
+    muc.thai,
+    muc.anDo
+  ];
   var i;
   if (muc.tuKhoa) {
     for (i = 0; i < muc.tuKhoa.length; i++) {
@@ -198,6 +254,7 @@ function timMucDaNgu(nhapTho) {
       }
     }
   }
+
   for (i = 0; i < TU_DIEN_DA_NGU.length; i++) {
     ds = gomChuoiTim(TU_DIEN_DA_NGU[i]);
     for (j = 0; j < ds.length; j++) {
@@ -223,14 +280,20 @@ function traDaNgu() {
     datChuDaNgu("dnAnh", muc.anh);
     datChuDaNgu("dnDuc", muc.duc);
     datChuDaNgu("dnNhat", muc.nhat);
+    datChuDaNgu("dnMien", muc.mien);
+    datChuDaNgu("dnThai", muc.thai);
+    datChuDaNgu("dnAnDo", muc.anDo);
   } else {
     datChuDaNgu("dnHan", "Chưa có trong bảng ngoại tuyến");
     datChuDaNgu("dnHanViet", oNhap.value || "");
-    datChuDaNgu("dnViet", "Gõ 1 thuật ngữ (Hán, Việt, Pāli, Anh, Đức, Nhật) hoặc thêm mục vào tra-da-ngu.js.");
+    datChuDaNgu("dnViet", "Gõ 1 thuật ngữ (Hán, Việt, Pāli, Anh, Đức, Nhật, Miến, Thái, Ấn Độ) hoặc thêm vào tra-da-ngu.js.");
     datChuDaNgu("dnPali", "");
     datChuDaNgu("dnAnh", "");
     datChuDaNgu("dnDuc", "");
     datChuDaNgu("dnNhat", "");
+    datChuDaNgu("dnMien", "");
+    datChuDaNgu("dnThai", "");
+    datChuDaNgu("dnAnDo", "");
   }
 }
 
@@ -250,4 +313,3 @@ if (oDaNgu) {
     }
   };
 }
-

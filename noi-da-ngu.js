@@ -84,25 +84,33 @@
     bar.appendChild(sel);
     bar.appendChild(btn);
     bar.appendChild(msg);
-  var oDau = timONhap();
-  var khung = oDau && oDau.parentElement;
-  while (khung && khung !== document.body && khung.querySelectorAll("button").length < 2) {
-    khung = khung.parentElement;
-  }
-  if (khung && khung !== document.body) {
-    var dsNut = khung.querySelectorAll("button");
-    for (i = 0; i < dsNut.length; i++) {
-      if ((dsNut[i].textContent || "").indexOf("Nói") !== -1) {
-        dsNut[i].style.display = "none";
-      }
+ function ganVaoKhung(lan) {
+    var oDau = timONhap();
+    var khung = oDau && oDau.parentElement;
+    while (khung && khung !== document.body && khung.querySelectorAll("button").length < 2) {
+      khung = khung.parentElement;
     }
-    bar.style.margin = "0 0 8px 0";
-    bar.style.boxShadow = "none";
-    khung.insertBefore(bar, khung.firstChild);
-  } else {
-    document.body.insertBefore(bar, document.body.firstChild);
+    if (khung && khung !== document.body) {
+      var dsNut = khung.querySelectorAll("button");
+      for (var k = 0; k < dsNut.length; k++) {
+        if (dsNut[k] !== btn && (dsNut[k].textContent || "").indexOf("Nói") !== -1) {
+          dsNut[k].style.display = "none";
+        }
+      }
+      bar.style.maxWidth = "none";
+      bar.style.margin = "0 0 8px 0";
+      bar.style.boxShadow = "none";
+      khung.insertBefore(bar, khung.firstChild);
+      return;
+    }
+    if (lan < 10) {
+      setTimeout(function () { ganVaoKhung(lan + 1); }, 250);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
   }
-  document.body.style.paddingTop = "0px";
+  ganVaoKhung(0);
+  document.body.style.paddingTop = "0px"; 
 
     function bao(s) { msg.textContent = s || ""; }
     btn.onclick = function () {

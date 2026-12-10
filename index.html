@@ -10,6 +10,7 @@
  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
  <script src="https://cdn.jsdelivr.net"/npm/tesseract.js@5/dist/tesseract.min.js></script>
  <script src="kho-kinh.js"></script>
+ <link rel="stylesheet" href="tra-viet-han.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -236,7 +237,35 @@
 </style>
 </head>
 <body>
+<div class="khung-app">
+  <section class="the-kinh" aria-label="Gõ tiếng Việt ra chữ Hán">
+    <label for="oGoViet" class="nhan-nhap">Gõ tiếng Việt hoặc Hán-Việt để ra chữ Hán</label>
+    <div class="hang-tra">
+      <input
+        id="oGoViet"
+        class="o-nhap-viet"
+        type="text"
+        placeholder="Ví dụ: như thị ngã văn, phật, tâm, bát nhã..."
+        autocomplete="off"
+      >
+      <button type="button" class="nut-vang" onclick="doiVietSangHan()">Ra chữ Hán</button>
+    </div>
 
+    <div class="goi-y-nhanh">
+      <button type="button" class="nut-goi-y" onclick="chonMau('như thị ngã văn')">như thị ngã văn</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('phật')">phật</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('tâm')">tâm</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('bát nhã')">bát nhã</button>
+    </div>
+
+    <div class="ket-qua-han">
+      <div id="hienChuHan" class="chu-han-lon">如是我聞。</div>
+      <div id="hienHanViet" class="dong-han-viet">Như thị ngã văn.</div>
+      <div id="hienNghiaViet" class="dong-nghia">Tôi nghe như vầy.</div>
+      <div id="hienPali" class="dong-pali">Evaṃ me sutaṃ.</div>
+    </div>
+  </section>
+</div>
 <div class="container">
   <!-- Thanh cài đặt App 1 chạm -->
   <div id="install-banner">

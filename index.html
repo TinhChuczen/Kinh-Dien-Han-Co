@@ -238,24 +238,27 @@
 </head>
 <body>
 <div class="khung-app">
-  <section class="the-kinh" aria-label="Gõ tiếng Việt ra chữ Hán">
-    <label for="oGoViet" class="nhan-nhap">Gõ tiếng Việt hoặc Hán-Việt để ra chữ Hán</label>
+  <section class="the-kinh" aria-label="Gõ hoặc nói tiếng Việt ra chữ Hán">
+    <label for="oGoViet" class="nhan-nhap">Gõ hoặc nói Hán-Việt để ra chữ Hán</label>
     <div class="hang-tra">
       <input
         id="oGoViet"
         class="o-nhap-viet"
         type="text"
-        placeholder="Ví dụ: như thị ngã văn, phật, tâm, bát nhã..."
+        placeholder="Ví dụ: vô thường, ngũ uẩn, chánh niệm..."
         autocomplete="off"
       >
+      <button type="button" id="nutNoiViet" class="nut-vang" onclick="batDauNoiViet()">Nói</button>
       <button type="button" class="nut-vang" onclick="doiVietSangHan()">Ra chữ Hán</button>
     </div>
 
     <div class="goi-y-nhanh">
       <button type="button" class="nut-goi-y" onclick="chonMau('như thị ngã văn')">như thị ngã văn</button>
-      <button type="button" class="nut-goi-y" onclick="chonMau('phật')">phật</button>
-      <button type="button" class="nut-goi-y" onclick="chonMau('tâm')">tâm</button>
       <button type="button" class="nut-goi-y" onclick="chonMau('bát nhã')">bát nhã</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('ngũ uẩn')">ngũ uẩn</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('vô thường')">vô thường</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('chánh niệm')">chánh niệm</button>
+      <button type="button" class="nut-goi-y" onclick="chonMau('niết bàn')">niết bàn</button>
     </div>
 
     <div class="ket-qua-han">
@@ -263,6 +266,13 @@
       <div id="hienHanViet" class="dong-han-viet">Như thị ngã văn.</div>
       <div id="hienNghiaViet" class="dong-nghia">Tôi nghe như vầy.</div>
       <div id="hienPali" class="dong-pali">Evaṃ me sutaṃ.</div>
+
+      <div class="goi-y-nhanh">
+        <button type="button" class="nut-goi-y" onclick="docKetQua('han', 0.9)">Nghe Hán</button>
+        <button type="button" class="nut-goi-y" onclick="docKetQua('han', 0.65)">Hán chậm</button>
+        <button type="button" class="nut-goi-y" onclick="docKetQua('viet', 0.95)">Nghe Hán-Việt</button>
+      </div>
+      <div id="trangThaiTra" class="dong-nghia"></div>
     </div>
   </section>
 </div>

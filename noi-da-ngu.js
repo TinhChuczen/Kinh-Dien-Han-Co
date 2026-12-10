@@ -53,11 +53,11 @@
 
     var bar = document.createElement("div");
     bar.id = "ndn-bar";
-    bar.style.cssText =
-      "position:fixed;left:10px;right:10px;top:10px;z-index:9999;" +
-      "background:#fff8e6;border:1px solid #d9b86c;border-radius:12px;" +
-      "padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;" +
-      "box-shadow:0 4px 12px rgba(0,0,0,.15);font-family:sans-serif;";
+   bar.style.cssText =
+    "max-width:960px;margin:10px auto;" +
+    "background:#fff8e6;border:1px solid #d9b86c;border-radius:12px;" +
+    "padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;" +
+    "box-shadow:0 4px 12px rgba(0,0,0,.15);font-family:sans-serif;";
 
     var sel = document.createElement("select");
     sel.id = "ndn-lang";
@@ -84,8 +84,8 @@
     bar.appendChild(sel);
     bar.appendChild(btn);
     bar.appendChild(msg);
-    document.body.appendChild(bar);
-    document.body.style.paddingtop = "110px";
+  document.body.insertBefore(bar, document.body.firstChild);
+  document.body.style.paddingTop = "0px";
 
     function bao(s) { msg.textContent = s || ""; }
     btn.onclick = function () {

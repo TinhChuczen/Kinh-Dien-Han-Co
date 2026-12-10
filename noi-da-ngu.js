@@ -36,14 +36,17 @@
     return ds.length ? ds[0] : null;
   }
 
-  function chenChu(o, chu) {
-    o.value = chu;
-    o.focus();
-    try {
-      o.dispatchEvent(new Event("input", { bubbles: true }));
-      o.dispatchEvent(new Event("change", { bubbles: true }));
-    } catch (e) {}
-  }
+ function chenChu(o, chu) {
+  var sach = (chu || "").trim();
+  if (!sach) { return; }
+  var cu = o.value || "";
+  o.value = cu ? (cu.replace(/\s+$/, "") + " " + sach) : sach;
+  o.focus();
+  try {
+    o.dispatchEvent(new Event("input", { bubbles: true }));
+    o.dispatchEvent(new Event("change", { bubbles: true }));
+  } catch (e) {}
+}
 
   function khoiTao() {
     if (document.getElementById("ndn-bar")) { return; }
@@ -114,7 +117,7 @@
         var rec = new SR();
         recHienTai = rec;
         rec.lang = sel.value;
-        rec.interimResults = true;
+        rec.interimResults = false;
         rec.maxAlternatives = 1;
 
         rec.onstart = function () {

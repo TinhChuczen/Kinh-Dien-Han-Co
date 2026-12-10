@@ -87,7 +87,7 @@
  function ganVaoKhung(lan) {
     var oDau = timONhap();
     var khung = oDau && oDau.parentElement;
-    while (khung && khung !== document.body && khung.querySelectorAll("button").length < 2) {
+    while (khung && khung !== document.body && khung.querySelectorAll("button").length < 4) {
       khung = khung.parentElement;
     }
     if (khung && khung !== document.body) {

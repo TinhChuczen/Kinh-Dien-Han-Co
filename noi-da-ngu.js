@@ -84,7 +84,24 @@
     bar.appendChild(sel);
     bar.appendChild(btn);
     bar.appendChild(msg);
-  document.body.insertBefore(bar, document.body.firstChild);
+  var oDau = timONhap();
+  var khung = oDau && oDau.parentElement;
+  while (khung && khung !== document.body && khung.querySelectorAll("button").length < 2) {
+    khung = khung.parentElement;
+  }
+  if (khung && khung !== document.body) {
+    var dsNut = khung.querySelectorAll("button");
+    for (i = 0; i < dsNut.length; i++) {
+      if ((dsNut[i].textContent || "").indexOf("Nói") !== -1) {
+        dsNut[i].style.display = "none";
+      }
+    }
+    bar.style.margin = "0 0 8px 0";
+    bar.style.boxShadow = "none";
+    khung.insertBefore(bar, khung.firstChild);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
   document.body.style.paddingTop = "0px";
 
     function bao(s) { msg.textContent = s || ""; }

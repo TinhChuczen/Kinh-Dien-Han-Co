@@ -276,6 +276,39 @@
     </div>
   </section>
 </div>
+ <div class="khung-app">
+  <section class="the-kinh" aria-label="Tra thuật ngữ 7 ngôn ngữ ngoại tuyến">
+    <label for="oTraDaNgu" class="nhan-nhap">Tra thuật ngữ: Hán • Việt • Pāli • Anh • Đức • Nhật</label>
+    <div class="hang-tra">
+      <input
+        id="oTraDaNgu"
+        class="o-nhap-viet"
+        type="text"
+        placeholder="Ví dụ: 無常, anicca, impermanence, Achtsamkeit, 般若..."
+        autocomplete="off"
+      >
+      <button type="button" class="nut-vang" onclick="traDaNgu()">Tra 7 ngữ</button>
+    </div>
+
+    <div class="goi-y-nhanh">
+      <button type="button" class="nut-goi-y" onclick="chonTuDaNgu('無常')">無常</button>
+      <button type="button" class="nut-goi-y" onclick="chonTuDaNgu('anicca')">anicca</button>
+      <button type="button" class="nut-goi-y" onclick="chonTuDaNgu('compassion')">compassion</button>
+      <button type="button" class="nut-goi-y" onclick="chonTuDaNgu('Achtsamkeit')">Achtsamkeit</button>
+      <button type="button" class="nut-goi-y" onclick="chonTuDaNgu('般若')">般若</button>
+    </div>
+
+    <div class="ket-qua-han">
+      <div id="dnHan" class="chu-han-lon">無常</div>
+      <div id="dnHanViet" class="dong-han-viet">Vô thường</div>
+      <div class="dong-nghia">Việt: <span id="dnViet">Luôn đổi thay, không đứng yên mãi</span></div>
+      <div class="dong-pali">Pāli: <span id="dnPali">Anicca</span></div>
+      <div class="dong-nghia">Anh: <span id="dnAnh">impermanence</span></div>
+      <div class="dong-nghia">Đức: <span id="dnDuc">Vergänglichkeit</span></div>
+      <div class="dong-nghia">Nhật: <span id="dnNhat">無常 (mujō)</span></div>
+    </div>
+  </section>
+</div>
 <div class="container">
   <!-- Thanh cài đặt App 1 chạm -->
   <div id="install-banner">
@@ -1266,5 +1299,6 @@ const githubRawUrl = "https://raw.githubusercontent.com/suttacentral/bilara-data
     }
     render214Radicals();
 </script>
+ <script src="tra-da-ngu.js"></script>
 </body>
 </html>
